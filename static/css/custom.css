@@ -1,0 +1,6 @@
+.market-hero { padding:clamp(2rem,5vw,5rem); background:#16483c; color:#fff; border-radius:1rem; }
+.market-hero h1 { max-width:20ch; font:clamp(2.5rem,5vw,4.6rem)/1.06 Georgia,serif; }
+.market-hero p { max-width:58ch; margin:1.4rem 0; }
+.market-tile {height:100%; border-top:3px solid #be832d; background:#f6f6f0; padding:1.25rem;}
+.market-tile strong {display:block;font-size:2rem;color:#16483c;}
+.story-section {margin:3rem 0;} .plot-panel {min-height:22rem;} .model-figure {width:100%;height:auto;}

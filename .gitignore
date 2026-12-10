@@ -229,3 +229,4 @@ venv/
 db.sqlite3
 data/raw/
 .ipynb_checkpoints/
+staticfiles/
