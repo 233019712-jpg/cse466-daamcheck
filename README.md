@@ -143,13 +143,19 @@ Implementation patterns follow the official documentation for Django (authentica
 
 ### AI assistance
 
-The team used AI assistants to learn concepts, generate and review code, debug, and draft text. **Every AI conversation is listed in the AI Usage Log (Annex A)**, with the member who ran it, the date, the purpose, a full share link and export, and what we accepted, changed or rejected. Each member has reviewed the AI-assisted code in the areas they own and can explain it.
+**Workflow.** AI prompts were coordinated by **Tahsin Mahmud Rifat**, with team review by **Nazifa Tarannum Oishy** and **Amir Hossain Arafat**. Code, analysis and text were generated or audited with **Google AI Studio**, **ChatGPT / Codex** and **Claude Code (Anthropic, Opus)**. Every AI-assisted change was reviewed and committed by the owner of that module, who is responsible for explaining it in the viva. **Every AI conversation is listed in the AI Usage Log (Annex A)** with the member, date, tool, purpose, full share link and export, and what we accepted, changed or rejected.
 
-Known AI-assisted work in the repository:
+| Module owner | Area reviewed and committed | Main files | Commits |
+| --- | --- | --- | --- |
+| Tahsin Mahmud Rifat | Data cleaning, 15-question EDA, static charts, Data Story, Analyst Insights chart, `--fresh-file` loader | `scripts/audit_data.py`, `scripts/clean_data.py`, `notebooks/01_eda_story.ipynb`, `outputs/charts/chart_01`–`06`, `scripts/eda_summary.txt`, `analysis/`, `templates/analysis/`, `static/js/story.js` | Phases 1, 2 and 9 (Part A); Phase 10.5 `4db9a64` |
+| Nazifa Tarannum Oishy | ML pipeline, chronological and fresh-data evaluation, saved model, Model Card, prediction presets and markup comparison, README citations | `predictor/feature_engineering.py`, `notebooks/02_ml_modeling.ipynb`, `notebooks/03_fresh_eval.ipynb`, `scripts/parse_fresh_dam.py`, `predictor/ml_models/`, `templates/predictor/model_card.html`, `templates/predictor/predict.html`, `README.md` | Phases 3, 4 and 9 (Part B); Phase 10.5 `052f4ba` |
+| Amir Hossain Arafat | Django backend, models, admin, authentication and roles, `ml_engine.py` integration, single and batch prediction, testing, deployment settings | `daamcheck_project/`, `accounts/`, `predictor/models.py`, `predictor/views.py`, `predictor/forms.py`, `predictor/batch_service.py`, `predictor/ml_engine.py`, `predictor/admin.py`, test modules | Phases 5–8 and 10; Phase 10 polish `738ff3c` |
 
-| Date | Tool | Member | Work | Files |
+Claude Code sessions recorded in Annex A:
+
+| Date | Tool | Prompts | Reviewed and committed by | Work |
 | --- | --- | --- | --- | --- |
-| 10–11 Dec 2026 | Claude (Anthropic) | Amir Hossain Arafat | Read-only audit, then production hardening: server logging, WhiteNoise, full-range warning, error pages, admin polish, navbar, history and batch UI, tests (commit `738ff3c`) | `daamcheck_project/settings.py`, `daamcheck_project/urls.py`, `predictor/ml_engine.py`, `predictor/forms.py`, `predictor/admin.py`, `accounts/admin.py`, `accounts/decorators.py`, templates, tests |
-| 11 Dec 2026 | Claude (Anthropic) | Amir Hossain Arafat | Rubric audit and final polish: corrected chart titles, carry-forward and Eid analysis in the EDA notebook, story "What you should do" section, analyst chart and CSV export, prediction markup context and presets, model-card bias section, `--fresh-file` loader option, this credits section, tests | `notebooks/01_eda_story.ipynb`, `outputs/charts/`, `scripts/eda_summary.txt`, `analysis/`, `predictor/`, templates, `README.md` |
+| 11 Dec 2026 | Claude Code (Anthropic, Opus) | Tahsin Mahmud Rifat | Amir Hossain Arafat (`738ff3c`), team review | Read-only audit, then production hardening: server logging, WhiteNoise, full-range warning, error pages, admin polish, navbar, history and batch UI, tests |
+| 11 Dec 2026 | Claude Code (Anthropic, Opus) | Tahsin Mahmud Rifat | Tahsin Mahmud Rifat (`4db9a64`) and Nazifa Tarannum Oishy (`052f4ba`), team review | Rubric audit and Phase 10.5: chart titles, carry-forward and Eid analysis, Data Story guidance, Analyst Insights chart and CSV, markup context and presets, Model Card bias and misuse, `--fresh-file` loader, these credits, tests |
 
-Other AI conversations from earlier phases are recorded in Annex A rather than repeated here.
+Earlier conversations with Google AI Studio and ChatGPT / Codex are listed individually in Annex A rather than repeated here.
