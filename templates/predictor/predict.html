@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Check a retail price</h1>
+<div class="row g-4 mt-1">
+  <section class="col-lg-5">
+    <form method="post" action="{% url 'predictor:predict' %}">{% csrf_token %}
+      {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+      {% for field in form %}<div class="mb-3">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}
+      <button class="btn btn-primary">Estimate retail price</button>
+    </form>
+    <fieldset class="mt-4"><legend class="fs-6">Try sample fresh 2026 input</legend>
+      <button class="btn btn-outline-secondary sample" data-product="Chickpea" data-mid="98" data-quote="115">Chickpea</button>
+      <button class="btn btn-outline-secondary sample" data-product="Cucumber" data-mid="50" data-quote="50">Cucumber</button>
+    </fieldset>
+  </section>
+  <section class="col-lg-7" aria-label="Prediction result">
+    {% if prediction %}<article class="card card-body">
+      <h2>{{ prediction.product_name }} · {{ prediction.target_date }}</h2>
+      <p class="fs-4">{{ prediction.predicted_retail_price|floatformat:2 }} BDT/kg</p>
+      <p>Expected band: {{ prediction.expected_band_low|floatformat:2 }}–{{ prediction.expected_band_high|floatformat:2 }} BDT/kg</p>
+      <p>{% include "predictor/badge.html" %}</p><p>{{ prediction.explanation }}</p>
+      {% with record=prediction.reference_record %}{% if record %}
+      <h3 class="fs-6">Official DAM record</h3><p>{{ record.market_name }} · Retail midpoint {{ record.retail_mid|floatformat:2 }} BDT/kg</p>
+      {% endif %}{% endwith %}
+      <a href="{% url 'predictor:history' %}">View my history</a>
+    </article>{% endif %}
+  </section>
+</div>
+<script>
+document.querySelectorAll('.sample').forEach(button => button.addEventListener('click', () => {
+  const {product, mid, quote} = button.dataset;
+  const values = {product_name: product, target_date: '2026-09-10', wholesale_min: mid, wholesale_max: mid, quoted_retail_price: quote};
+  for (const [name, value] of Object.entries(values)) document.getElementById('id_' + name).value = value;
+}));
+</script>
+{% endblock %}

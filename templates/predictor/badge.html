@@ -1,0 +1,1 @@
+<span class="badge {% if prediction.verdict == 'Higher Than Usual' %}text-bg-warning{% elif prediction.verdict == 'Lower Than Usual' %}text-bg-info{% elif prediction.verdict == 'Within Normal Range' %}text-bg-success{% else %}text-bg-secondary{% endif %}">{{ prediction.verdict }}</span>

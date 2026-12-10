@@ -1115,5 +1115,27 @@
       "Phase 3 train-OOF-CV-selected Gradient Boosting: 4.4058 OOF MAE; reproduced chronological test MAE 6.711 BDT/kg.",
       "Single market (Karwan Bazar), 13 sampled Sep–Dec dates, point wholesale quotes (min == max), and commodity-specific markup/regime shifts limit generalization. The seasonal comparison controls calendar months only. Bootstrap intervals omit market-selection uncertainty and may understate uncertainty if dates are dependent."
     ]
+  },
+  "train_wholesale_mid_ranges": {
+    "Chickpea": {
+      "min": 56.5,
+      "max": 108.0
+    },
+    "Cucumber": {
+      "min": 15.0,
+      "max": 90.0
+    },
+    "Garlic Local": {
+      "min": 35.0,
+      "max": 275.0
+    },
+    "Green Chilli": {
+      "min": 17.5,
+      "max": 350.0
+    },
+    "Sweet Pumpkin": {
+      "min": 9.0,
+      "max": 40.0
+    }
   }
 }

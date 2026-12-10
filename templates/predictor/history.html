@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My prediction history</h1>
+<form method="get" class="d-flex flex-wrap gap-3 align-items-end my-4">
+{% for field in form %}<div>{{ field.label_tag }}<br>{{ field }}{{ field.errors }}</div>{% endfor %}
+<button class="btn btn-primary">Filter</button><a href="{% url 'predictor:history' %}">Clear</a>
+</form>
+<div class="table-responsive"><table class="table align-middle">
+<caption>Prices in BDT/kg</caption>
+<thead><tr><th>Saved</th><th>Target date</th><th>Commodity</th><th>Wholesale range</th><th>Quote</th><th>Estimate</th><th>Band</th><th>Verdict</th><th>Version</th></tr></thead>
+<tbody>{% for prediction in page %}
+<tr><td>{{ prediction.created_at|date:"Y-m-d H:i" }}</td><td>{{ prediction.target_date|date:"Y-m-d" }}</td>
+<td>{{ prediction.product_name }}</td><td>{{ prediction.wholesale_min }}–{{ prediction.wholesale_max }}</td>
+<td>{{ prediction.quoted_retail_price|default_if_none:"—" }}</td><td>{{ prediction.predicted_retail_price }}</td>
+<td>{{ prediction.expected_band_low }}–{{ prediction.expected_band_high }}</td><td>{% include "predictor/badge.html" %}</td><td>{{ prediction.model_version }}</td></tr>
+{% empty %}<tr><td colspan="9">No matching predictions.</td></tr>{% endfor %}</tbody></table></div>
+{% if page.has_other_pages %}<nav aria-label="History pages">
+{% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}">Previous</a>{% endif %}
+{% for number in page.paginator.page_range %}
+  {% if number == page.number %}<span aria-current="page">{{ number }}</span>
+  {% else %}<a href="{% querystring page=number %}">{{ number }}</a>{% endif %}
+{% endfor %}
+{% if page.has_next %}<a href="{% querystring page=page.next_page_number %}">Next</a>{% endif %}
+</nav>{% endif %}
+{% endblock %}
