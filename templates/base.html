@@ -9,27 +9,36 @@
   <link href="{% static 'css/custom.css' %}" rel="stylesheet">
 </head>
 <body>
-  <nav class="navbar bg-body-tertiary" aria-label="Main navigation">
-    <div class="container flex-wrap justify-content-start">
+  <nav class="navbar navbar-expand-lg bg-body-tertiary" aria-label="Main navigation">
+    <div class="container">
       <a class="navbar-brand" href="{% url 'analysis:home' %}">DaamCheck</a>
-      <div class="nav">
-      <a class="nav-link" href="{% url 'analysis:home' %}">Home</a>
-      <a class="nav-link" href="{% url 'analysis:story' %}">Story</a>
-      <a class="nav-link" href="{% url 'predictor:predict' %}">Predict</a>
-      <a class="nav-link" href="{% url 'predictor:batch_predict' %}">Batch Predict</a>
-      <a class="nav-link" href="{% url 'predictor:history' %}">History</a>
-      <a class="nav-link" href="{% url 'predictor:model_card' %}">Model Card</a>
-      {% if user.is_authenticated %}
-      <span class="navbar-text">{{ user.username }} <span class="badge rounded-pill bg-secondary">{{ user.userprofile.get_role_display }}</span></span>
-      <a class="btn btn-outline-primary me-1" href="{% url 'accounts:profile' %}">Profile</a>
-      {% if user.is_superuser or user.userprofile.role == 'analyst' %}
-      <a class="nav-link" href="{% url 'analysis:analyst_insights' %}">Analyst Insights</a>
-      {% endif %}
-      <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="nav-link" type="submit">Logout</button></form>
-      {% else %}
-      <a class="btn btn-outline-primary me-1" href="{% url 'accounts:login' %}">Login</a>
-      <a class="btn btn-outline-primary me-1" href="{% url 'accounts:register' %}">Register</a>
-      {% endif %}
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav"
+              aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="main-nav">
+        {% with name=request.resolver_match.view_name %}
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link{% if name == 'analysis:home' %} active{% endif %}" href="{% url 'analysis:home' %}">Home</a></li>
+          <li class="nav-item"><a class="nav-link{% if name == 'analysis:story' %} active{% endif %}" href="{% url 'analysis:story' %}">Story</a></li>
+          <li class="nav-item"><a class="nav-link{% if name == 'predictor:predict' %} active{% endif %}" href="{% url 'predictor:predict' %}">Predict</a></li>
+          <li class="nav-item"><a class="nav-link{% if name == 'predictor:batch_predict' %} active{% endif %}" href="{% url 'predictor:batch_predict' %}">Batch Predict</a></li>
+          <li class="nav-item"><a class="nav-link{% if name == 'predictor:history' %} active{% endif %}" href="{% url 'predictor:history' %}">History</a></li>
+          <li class="nav-item"><a class="nav-link{% if name == 'predictor:model_card' %} active{% endif %}" href="{% url 'predictor:model_card' %}">Model Card</a></li>
+          {% if user.is_authenticated %}{% if user.is_superuser or user.userprofile.role == 'analyst' %}
+          <li class="nav-item"><a class="nav-link{% if name == 'analysis:analyst_insights' %} active{% endif %}" href="{% url 'analysis:analyst_insights' %}">Analyst Insights</a></li>
+          {% endif %}{% endif %}
+        </ul>
+        <ul class="navbar-nav align-items-lg-center">
+          {% if user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link{% if name == 'accounts:profile' %} active{% endif %}" href="{% url 'accounts:profile' %}">{{ user.username }} <span class="badge rounded-pill bg-secondary">{{ user.userprofile.get_role_display }}</span></a></li>
+          <li class="nav-item"><form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="nav-link" type="submit">Logout</button></form></li>
+          {% else %}
+          <li class="nav-item"><a class="nav-link{% if name == 'accounts:login' %} active{% endif %}" href="{% url 'accounts:login' %}">Login</a></li>
+          <li class="nav-item"><a class="btn btn-outline-primary btn-sm ms-lg-2" href="{% url 'accounts:register' %}">Register</a></li>
+          {% endif %}
+        </ul>
+        {% endwith %}
       </div>
     </div>
   </nav>

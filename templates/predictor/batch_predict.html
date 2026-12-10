@@ -2,11 +2,11 @@
 {% block content %}
 <h1>Batch predictions</h1>
 <section class="card card-body mb-4">
-  <form method="post" enctype="multipart/form-data">{% csrf_token %}
+  <form method="post" enctype="multipart/form-data" id="batch-form">{% csrf_token %}
     {{ form.csv_file.label_tag }}{{ form.csv_file }}{{ form.csv_file.errors }}
     <p class="form-text">Up to 2 MB and 2,000 rows. Include product_name, date (YYYY-MM-DD), wholesale_min and wholesale_max.
     Add quoted_retail_price to compare estimates with observed quotes. Enter all prices in BDT/kg.</p>
-    <button class="btn btn-primary">Run predictions</button>
+    <button class="btn btn-primary" id="batch-submit">Run predictions</button>
     <a class="btn btn-outline-primary" href="{% url 'predictor:batch_sample_csv' %}">Download Sample CSV Template</a>
   </form>
 </section>
@@ -36,8 +36,21 @@
   <thead><tr><th>Date</th><th>Commodity</th><th>Quote</th><th>Estimate</th><th>Expected band</th><th>Verdict</th></tr></thead>
   <tbody>{% for prediction in result.predictions|slice:":25" %}
   <tr><td>{{ prediction.target_date|date:"Y-m-d" }}</td><td>{{ prediction.product_name }}</td>
-  <td>{{ prediction.quoted_retail_price|default_if_none:"—" }}</td><td>{{ prediction.predicted_retail_price }}</td>
-  <td>{{ prediction.expected_band_low }}–{{ prediction.expected_band_high }}</td><td>{% include "predictor/badge.html" %}{% for warning in prediction.warnings %}<div class="small mt-1">{{ warning }}</div>{% endfor %}</td></tr>
+  <td>{% if prediction.quoted_retail_price is None %}—{% else %}{{ prediction.quoted_retail_price|floatformat:2 }}{% endif %}</td><td>{{ prediction.predicted_retail_price|floatformat:2 }}</td>
+  <td>{{ prediction.expected_band_low|floatformat:2 }}–{{ prediction.expected_band_high|floatformat:2 }}</td><td>{% include "predictor/badge.html" %}{% for warning in prediction.warnings %}<div class="small mt-1">{{ warning }}</div>{% endfor %}</td></tr>
   {% endfor %}</tbody></table></div>
 {% endif %}{% endif %}
+<script>
+(() => {
+  const form = document.getElementById('batch-form');
+  const button = document.getElementById('batch-submit');
+  const label = button.innerHTML;
+  form.addEventListener('submit', () => {
+    button.disabled = true;
+    button.innerHTML = '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span><span role="status">Processing CSV...</span>';
+  });
+  // Re-enable if the user comes back via the browser's Back button.
+  window.addEventListener('pageshow', () => { button.disabled = false; button.innerHTML = label; });
+})();
+</script>
 {% endblock %}

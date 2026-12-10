@@ -9,3 +9,4 @@ class RetailPredictionAdmin(admin.ModelAdmin):
     list_filter = ["is_batch","verdict","product_name","model_version"]
     search_fields = ["user__username","product_name"]
     date_hierarchy = "target_date"
+    raw_id_fields = ["user", "reference_record"]

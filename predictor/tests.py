@@ -3,6 +3,7 @@ import csv
 from io import StringIO
 
 from django.contrib.auth import get_user_model
+from django.core.management import call_command
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
 from django.urls import reverse
@@ -200,3 +201,24 @@ class ModelCardTests(TestCase):
         self.assertContains(response, "6.711")
         self.assertContains(response, "Fresh MAPE (%)")
         self.assertContains(response, "n = 13 dates, 65 rows")
+
+
+class TrainingRangeWarningTests(TestCase):
+    RANGE = "outside the"
+
+    def range_warnings(self, low, high, day="2025-05-01"):
+        return [w for w in predict_single("Chickpea", day, low, high)["warnings"] if self.RANGE in w]
+
+    def test_fallback_uses_train_split_range_when_db_is_empty(self):
+        warnings = self.range_warnings(110, 115)
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("train-split (2020–Jun 2024) range", warnings[0])
+
+    def test_full_history_range_prevents_false_warning(self):
+        call_command("load_price_data", stdout=StringIO())
+        for day in ("2025-05-01", "2026-09-10"):
+            with self.subTest(day=day):
+                self.assertEqual(self.range_warnings(110, 115, day), [])
+        warnings = self.range_warnings(130, 130)
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("full 2020–2025 historical wholesale range (56.5–127.5 BDT/kg)", warnings[0])

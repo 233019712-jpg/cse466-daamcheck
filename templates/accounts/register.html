@@ -2,11 +2,13 @@
 {% block content %}
 <div class="col-lg-6">
 <h1>Create an account</h1>
+<div class="alert alert-info small">For demonstration convenience you can choose your own role. In production, Market Analyst accounts would require administrator approval.</div>
 <form method="post">
   {% csrf_token %}
   {{ form.as_div }}
   
   <button class="btn btn-primary mt-3" type="submit">Register</button>
 </form>
+<p class="mt-3">Already have an account? <a href="{% url 'accounts:login' %}">Log in</a></p>
 </div>
 {% endblock %}
