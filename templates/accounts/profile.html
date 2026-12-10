@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Profile</h1>
+<h2>{{ user.username }} <span class="badge bg-secondary">{{ user.userprofile.get_role_display }}</span></h2>
+<dl>
+  <dt>Name</dt><dd>{{ user.get_full_name|default:"—" }}</dd>
+  <dt>Email</dt><dd>{{ user.email|default:"—" }}</dd>
+  <dt>Organization</dt><dd>{{ user.userprofile.organization|default:"—" }}</dd>
+  <dt>Saved predictions</dt><dd>{{ prediction_count }}</dd>
+</dl>
+{% endblock %}

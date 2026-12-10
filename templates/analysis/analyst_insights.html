@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Analyst insights</h1>
+<p>Volatility is the population standard deviation of daily markup percentages within each group.</p>
+<div class="table-responsive">
+<table class="table table-striped">
+<thead><tr><th>Year</th><th>Commodity</th><th>Source</th><th>Records</th><th>Volatility (pp)</th><th>Negative markups</th></tr></thead>
+<tbody>{% for row in rows %}
+<tr><td>{{ row.year }}</td><td>{{ row.product_name }}</td><td>{{ row.is_fresh_data|yesno:"Fresh DAM,Historical" }}</td>
+<td>{{ row.records }}</td><td>{{ row.volatility|floatformat:2 }}</td><td>{{ row.negative_count }}</td></tr>
+{% empty %}<tr><td colspan="6">No price records loaded.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

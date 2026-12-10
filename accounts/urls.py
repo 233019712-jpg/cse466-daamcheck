@@ -1,10 +1,14 @@
+from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import path
-from django.views.generic import TemplateView
-from django.contrib.auth.views import LogoutView
+
+from .forms import CustomLoginForm
+from .views import profile_view, register_view
 
 app_name = "accounts"
 urlpatterns = [
-    path("login/", TemplateView.as_view(template_name="placeholder.html", extra_context={"title": "Login"}), name="login"),
-    path("register/", TemplateView.as_view(template_name="placeholder.html", extra_context={"title": "Register"}), name="register"),
+    path("login/", LoginView.as_view(template_name="accounts/login.html", authentication_form=CustomLoginForm,
+                                     redirect_authenticated_user=True), name="login"),
+    path("register/", register_view, name="register"),
     path("logout/", LogoutView.as_view(), name="logout"),
+    path("profile/", profile_view, name="profile"),
 ]

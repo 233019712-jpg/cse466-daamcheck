@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Market Analyst access required</h1>
+<p>Analyst Insights requires a Market Analyst account. You can still explore the public price story.</p>
+<a href="{% url 'analysis:story' %}">Explore the story</a>
+{% endblock %}
