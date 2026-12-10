@@ -1,0 +1,833 @@
+{
+  "model_version": "v1.0",
+  "winning_model_name": "Gradient boosting",
+  "selection": "Gradient boosting selected by lowest OOF MAE (4.4058 BDT/kg, 5996 validation rows).",
+  "regressor_parameters": {
+    "alpha": 0.9,
+    "ccp_alpha": 0.0,
+    "criterion": "deprecated",
+    "init": null,
+    "learning_rate": 0.1,
+    "loss": "squared_error",
+    "max_depth": 2,
+    "max_features": null,
+    "max_leaf_nodes": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "n_estimators": 80,
+    "n_iter_no_change": null,
+    "random_state": 466,
+    "subsample": 1.0,
+    "tol": 0.0001,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "production_refit_note": "Production refit: 8891 rows, ['2020-07-22', '2025-06-04']; 23,469 bytes; three reload predictions verified.",
+  "production_rows": 8891,
+  "production_date_range": [
+    "2020-07-22",
+    "2025-06-04"
+  ],
+  "train_date_range": [
+    "2020-07-22",
+    "2024-06-30"
+  ],
+  "test_date_range": [
+    "2024-07-01",
+    "2025-06-04"
+  ],
+  "train_rows": 7196,
+  "test_rows": 1695,
+  "features": [
+    "product_name",
+    "wholesale_min",
+    "wholesale_max",
+    "wholesale_mid",
+    "wholesale_spread",
+    "wholesale_spread_pct",
+    "month",
+    "day_of_week",
+    "day_of_year",
+    "month_sin",
+    "month_cos"
+  ],
+  "train_oof_metrics": {
+    "Linear regression": {
+      "MAE": 4.554532642212812,
+      "Median AE": 2.518845242671487,
+      "RMSE": 8.123298479825724,
+      "MAPE": 7.25982663935518,
+      "R2": 0.9730283102770342,
+      "Mean signed error": -0.7548426311529227
+    },
+    "Random forest": {
+      "MAE": 4.625151386897333,
+      "Median AE": 2.1579927607941585,
+      "RMSE": 8.487099961291616,
+      "MAPE": 6.922956115484909,
+      "R2": 0.97055836207161,
+      "Mean signed error": -1.4231461613479317
+    },
+    "Gradient boosting": {
+      "MAE": 4.405828170672876,
+      "Median AE": 2.1747079206655364,
+      "RMSE": 8.389952310947539,
+      "MAPE": 6.564918634328673,
+      "R2": 0.9712285123916382,
+      "Mean signed error": -1.4881663334964013
+    }
+  },
+  "all_model_test_metrics": {
+    "Pass-through": {
+      "MAE": 12.423454277286135,
+      "Median AE": 13.5,
+      "RMSE": 15.909284752690263,
+      "MAPE": 15.054602238942632,
+      "R2": 0.936609627976608,
+      "Mean signed error": -12.120150442477875
+    },
+    "Train median markup": {
+      "MAE": 8.369320107368287,
+      "Median AE": 7.027272727272724,
+      "RMSE": 10.958019902015042,
+      "MAPE": 11.211564071191768,
+      "R2": 0.9699263486874722,
+      "Mean signed error": 1.696049890065367
+    },
+    "Trailing 30-day markup": {
+      "MAE": 4.03889945285968,
+      "Median AE": 1.5,
+      "RMSE": 8.256901635078671,
+      "MAPE": 4.843414251288303,
+      "R2": 0.9829251769384968,
+      "Mean signed error": 0.375818955855644
+    },
+    "Linear regression": {
+      "MAE": 7.297594252011617,
+      "Median AE": 5.571335936570492,
+      "RMSE": 9.9518581148398,
+      "MAPE": 12.322419490699334,
+      "R2": 0.9751955077479805,
+      "Mean signed error": -1.5885470657410785
+    },
+    "Random forest": {
+      "MAE": 6.677614400282989,
+      "Median AE": 4.575340240766565,
+      "RMSE": 9.993708643356454,
+      "MAPE": 8.368730811012236,
+      "R2": 0.9749864485313976,
+      "Mean signed error": -2.9198123747794464
+    },
+    "Gradient boosting": {
+      "MAE": 6.71093335971664,
+      "Median AE": 4.729756384398385,
+      "RMSE": 9.07467758092891,
+      "MAPE": 9.597050366349546,
+      "R2": 0.979375453985406,
+      "Mean signed error": -2.677372194279904
+    }
+  },
+  "per_commodity_test_metrics": {
+    "Chickpea": {
+      "MAE": 3.887761471296812,
+      "Median AE": 3.6626259632268727,
+      "RMSE": 4.573832258277248,
+      "MAPE": 3.2797449686592755,
+      "R2": 0.8050417619380064,
+      "Mean signed error": -1.965857061534132,
+      "Skill % vs baseline 2": 49.4517151188894
+    },
+    "Cucumber": {
+      "MAE": 10.524565760382098,
+      "Median AE": 9.01452451792047,
+      "RMSE": 12.077382387102631,
+      "MAPE": 18.202496792566798,
+      "R2": -0.19144294495257408,
+      "Mean signed error": -9.464198615086993,
+      "Skill % vs baseline 2": 6.383700988579277
+    },
+    "Garlic Local": {
+      "MAE": 9.028057088721996,
+      "Median AE": 6.192905368594268,
+      "RMSE": 12.125223716464241,
+      "MAPE": 4.957342628745655,
+      "R2": 0.9307648967491728,
+      "Mean signed error": -5.881444371494055,
+      "Skill % vs baseline 2": -6.700913280487808
+    },
+    "Green Chilli": {
+      "MAE": 6.97095443306208,
+      "Median AE": 6.558063696791194,
+      "RMSE": 9.298002618086185,
+      "MAPE": 8.634163952747752,
+      "R2": 0.9745731884734457,
+      "Mean signed error": 0.7813110315954508,
+      "Skill % vs baseline 2": 30.557046281038247
+    },
+    "Sweet Pumpkin": {
+      "MAE": 3.143328045120211,
+      "Median AE": 2.7331184263400488,
+      "RMSE": 3.3899640525630934,
+      "MAPE": 12.911503489028247,
+      "R2": 0.8858523641000566,
+      "Mean signed error": 3.143328045120211,
+      "Skill % vs baseline 2": 28.782526686474174
+    }
+  },
+  "per_commodity_model_comparison": [
+    {
+      "product": "Chickpea",
+      "model": "Pass-through",
+      "MAE": 15.995575221238939,
+      "Median AE": 15.5,
+      "RMSE": 16.221935147848512,
+      "MAPE": 13.488754052026716,
+      "R2": -1.452372551776393,
+      "Mean signed error": -15.995575221238939,
+      "Skill % vs baseline 2": -107.97286538536474
+    },
+    {
+      "product": "Chickpea",
+      "model": "Train median markup",
+      "MAE": 7.691183747264254,
+      "Median AE": 8.725806451612897,
+      "RMSE": 8.636742736658524,
+      "MAPE": 6.2497949178406875,
+      "R2": 0.3048458948195424,
+      "Mean signed error": 7.441302692929874,
+      "Skill % vs baseline 2": 0.0
+    },
+    {
+      "product": "Chickpea",
+      "model": "Trailing 30-day markup",
+      "MAE": 1.733412184462744,
+      "Median AE": 0.9999999999999858,
+      "RMSE": 2.9964672532640977,
+      "MAPE": 1.4454550459130597,
+      "R2": 0.916324137666785,
+      "Mean signed error": -0.14825315849138937,
+      "Skill % vs baseline 2": 77.46234856137305
+    },
+    {
+      "product": "Chickpea",
+      "model": "Linear regression",
+      "MAE": 3.954192517291097,
+      "Median AE": 3.744649786696016,
+      "RMSE": 4.563237544192935,
+      "MAPE": 3.228137064088964,
+      "R2": 0.805943908936878,
+      "Mean signed error": 1.933310755023681,
+      "Skill % vs baseline 2": 48.58798531893612
+    },
+    {
+      "product": "Chickpea",
+      "model": "Random forest",
+      "MAE": 3.615229827641078,
+      "Median AE": 3.3733544847501946,
+      "RMSE": 4.469197700268888,
+      "MAPE": 3.02730500606349,
+      "R2": 0.8138597648657848,
+      "Mean signed error": -3.0228645067270294,
+      "Skill % vs baseline 2": 52.9951442269597
+    },
+    {
+      "product": "Chickpea",
+      "model": "Gradient boosting",
+      "MAE": 3.887761471296812,
+      "Median AE": 3.6626259632268727,
+      "RMSE": 4.573832258277248,
+      "MAPE": 3.2797449686592755,
+      "R2": 0.8050417619380064,
+      "Mean signed error": -1.965857061534132,
+      "Skill % vs baseline 2": 49.4517151188894
+    },
+    {
+      "product": "Cucumber",
+      "model": "Pass-through",
+      "MAE": 19.113569321533923,
+      "Median AE": 19.0,
+      "RMSE": 20.396059975810847,
+      "MAPE": 33.54858038596008,
+      "R2": -2.3979749812303783,
+      "Mean signed error": -19.113569321533923,
+      "Skill % vs baseline 2": -70.01571955737155
+    },
+    {
+      "product": "Cucumber",
+      "model": "Train median markup",
+      "MAE": 11.242236524537413,
+      "Median AE": 9.854545454545459,
+      "RMSE": 12.544053491321105,
+      "MAPE": 19.616570502308363,
+      "R2": -0.28529675407257526,
+      "Mean signed error": -9.295172968624302,
+      "Skill % vs baseline 2": 0.0
+    },
+    {
+      "product": "Cucumber",
+      "model": "Trailing 30-day markup",
+      "MAE": 8.000906891448837,
+      "Median AE": 4.35526315789474,
+      "RMSE": 12.983931305675434,
+      "MAPE": 12.679144490381628,
+      "R2": -0.37701932245753955,
+      "Mean signed error": 1.1487733707930932,
+      "Skill % vs baseline 2": 28.831715344309107
+    },
+    {
+      "product": "Cucumber",
+      "model": "Linear regression",
+      "MAE": 10.184231274983503,
+      "Median AE": 9.513422780588819,
+      "RMSE": 11.63911236715572,
+      "MAPE": 17.179828976416804,
+      "R2": -0.10654056167619363,
+      "Mean signed error": -9.375510375486444,
+      "Skill % vs baseline 2": 9.41098550314875
+    },
+    {
+      "product": "Cucumber",
+      "model": "Random forest",
+      "MAE": 10.219509858111577,
+      "Median AE": 9.721580886943634,
+      "RMSE": 12.101584446249644,
+      "MAPE": 17.651060136162233,
+      "R2": -0.1962228324365305,
+      "Mean signed error": -8.728343907255779,
+      "Skill % vs baseline 2": 9.097181545625933
+    },
+    {
+      "product": "Cucumber",
+      "model": "Gradient boosting",
+      "MAE": 10.524565760382098,
+      "Median AE": 9.01452451792047,
+      "RMSE": 12.077382387102631,
+      "MAPE": 18.202496792566798,
+      "R2": -0.19144294495257408,
+      "Mean signed error": -9.464198615086993,
+      "Skill % vs baseline 2": 6.383700988579277
+    },
+    {
+      "product": "Garlic Local",
+      "model": "Pass-through",
+      "MAE": 20.29868731563422,
+      "Median AE": 20.0,
+      "RMSE": 22.860727397731512,
+      "MAPE": 11.197020099911512,
+      "R2": 0.7538913299671954,
+      "Mean signed error": -19.472728613569323,
+      "Skill % vs baseline 2": -139.90637782728353
+    },
+    {
+      "product": "Garlic Local",
+      "model": "Train median markup",
+      "MAE": 8.461086987127915,
+      "Median AE": 6.443181818181813,
+      "RMSE": 12.512978814663096,
+      "MAPE": 4.6671192598683,
+      "R2": 0.9262659240153112,
+      "Mean signed error": -0.05865201796729528,
+      "Skill % vs baseline 2": 0.0
+    },
+    {
+      "product": "Garlic Local",
+      "model": "Trailing 30-day markup",
+      "MAE": 7.5280673222650645,
+      "Median AE": 5.403225806451616,
+      "RMSE": 11.405491267955496,
+      "MAPE": 4.156024043001228,
+      "R2": 0.9387403069600928,
+      "Mean signed error": 1.2314528687000583,
+      "Skill % vs baseline 2": 11.027184406474955
+    },
+    {
+      "product": "Garlic Local",
+      "model": "Linear regression",
+      "MAE": 10.823882460258762,
+      "Median AE": 7.56889689146692,
+      "RMSE": 15.112927130673807,
+      "MAPE": 5.973951216670778,
+      "R2": 0.8924416824498699,
+      "Mean signed error": -7.600508192931415,
+      "Skill % vs baseline 2": -27.925436492089407
+    },
+    {
+      "product": "Garlic Local",
+      "model": "Random forest",
+      "MAE": 11.110409370620369,
+      "Median AE": 7.5204166666666765,
+      "RMSE": 15.02357168142988,
+      "MAPE": 6.138323485241673,
+      "R2": 0.8937098033544635,
+      "Mean signed error": -5.45647367614352,
+      "Skill % vs baseline 2": -31.311844299945623
+    },
+    {
+      "product": "Garlic Local",
+      "model": "Gradient boosting",
+      "MAE": 9.028057088721996,
+      "Median AE": 6.192905368594268,
+      "RMSE": 12.125223716464241,
+      "MAPE": 4.957342628745655,
+      "R2": 0.9307648967491728,
+      "Mean signed error": -5.881444371494055,
+      "Skill % vs baseline 2": -6.700913280487808
+    },
+    {
+      "product": "Green Chilli",
+      "model": "Pass-through",
+      "MAE": 4.949852507374631,
+      "Median AE": 5.0,
+      "RMSE": 7.7647081861032765,
+      "MAPE": 9.125973972089826,
+      "R2": 0.9822677905290094,
+      "Mean signed error": -4.25929203539823,
+      "Skill % vs baseline 2": 50.69077242062613
+    },
+    {
+      "product": "Green Chilli",
+      "model": "Train median markup",
+      "MAE": 10.038389872173058,
+      "Median AE": 5.950000000000003,
+      "RMSE": 13.598196082684284,
+      "MAPE": 9.99661031677837,
+      "R2": 0.945615495721937,
+      "Mean signed error": 5.979068338249756,
+      "Skill % vs baseline 2": 0.0
+    },
+    {
+      "product": "Green Chilli",
+      "model": "Trailing 30-day markup",
+      "MAE": 2.3596320499108074,
+      "Median AE": 0.09999999999999432,
+      "RMSE": 5.698829095443198,
+      "MAPE": 3.727214849184172,
+      "R2": 0.9904482303279671,
+      "Mean signed error": -0.2907127983360384,
+      "Skill % vs baseline 2": 76.49391904520633
+    },
+    {
+      "product": "Green Chilli",
+      "model": "Linear regression",
+      "MAE": 6.001904313063185,
+      "Median AE": 5.2047256062868,
+      "RMSE": 8.409695082372725,
+      "MAPE": 7.254126705492542,
+      "R2": 0.9791995335264267,
+      "Mean signed error": 1.5781443505481767,
+      "Skill % vs baseline 2": 40.21048804150576
+    },
+    {
+      "product": "Green Chilli",
+      "model": "Random forest",
+      "MAE": 6.840476207515077,
+      "Median AE": 5.325271551112607,
+      "RMSE": 10.157699318496451,
+      "MAPE": 8.775041961578784,
+      "R2": 0.9696538722619626,
+      "Mean signed error": 1.358962316624826,
+      "Skill % vs baseline 2": 31.856838650217846
+    },
+    {
+      "product": "Green Chilli",
+      "model": "Gradient boosting",
+      "MAE": 6.97095443306208,
+      "Median AE": 6.558063696791194,
+      "RMSE": 9.298002618086185,
+      "MAPE": 8.634163952747752,
+      "R2": 0.9745731884734457,
+      "Mean signed error": 0.7813110315954508,
+      "Skill % vs baseline 2": 30.557046281038247
+    },
+    {
+      "product": "Sweet Pumpkin",
+      "model": "Pass-through",
+      "MAE": 1.7595870206489677,
+      "Median AE": 2.0,
+      "RMSE": 1.8635218979949724,
+      "MAPE": 7.912682684725033,
+      "R2": 0.9655058270666131,
+      "Mean signed error": -1.7595870206489677,
+      "Skill % vs baseline 2": 60.13354639187782
+    },
+    {
+      "product": "Sweet Pumpkin",
+      "model": "Train median markup",
+      "MAE": 4.413703405738801,
+      "Median AE": 3.218181818181815,
+      "RMSE": 5.192188580271539,
+      "MAPE": 15.52772535916313,
+      "R2": 0.7322202999686028,
+      "Mean signed error": 4.413703405738801,
+      "Skill % vs baseline 2": 0.0
+    },
+    {
+      "product": "Sweet Pumpkin",
+      "model": "Trailing 30-day markup",
+      "MAE": 0.5724788162109494,
+      "Median AE": 0.2875000000000014,
+      "RMSE": 0.8711778142047499,
+      "MAPE": 2.2092328279614275,
+      "R2": 0.9924614060896261,
+      "Mean signed error": -0.062165503387503304,
+      "Skill % vs baseline 2": 87.02951323220769
+    },
+    {
+      "product": "Sweet Pumpkin",
+      "model": "Linear regression",
+      "MAE": 5.523760694461545,
+      "Median AE": 4.688454999773079,
+      "RMSE": 6.307280576759231,
+      "MAPE": 27.976053490827578,
+      "R2": 0.6048508636355998,
+      "Mean signed error": 5.521828134140607,
+      "Skill % vs baseline 2": -25.150246554388357
+    },
+    {
+      "product": "Sweet Pumpkin",
+      "model": "Random forest",
+      "MAE": 1.602446737526841,
+      "Median AE": 1.0776006713700639,
+      "RMSE": 2.015546212728045,
+      "MAPE": 6.251923466015007,
+      "R2": 0.9596482610070727,
+      "Mean signed error": 1.2496578996042709,
+      "Skill % vs baseline 2": 63.693828283900956
+    },
+    {
+      "product": "Sweet Pumpkin",
+      "model": "Gradient boosting",
+      "MAE": 3.143328045120211,
+      "Median AE": 2.7331184263400488,
+      "RMSE": 3.3899640525630934,
+      "MAPE": 12.911503489028247,
+      "R2": 0.8858523641000566,
+      "Mean signed error": 3.143328045120211,
+      "Skill % vs baseline 2": 28.782526686474174
+    }
+  ],
+  "flag_sensitivity": [
+    {
+      "subset": "All",
+      "model": "Pass-through",
+      "n": 1695,
+      "MAE": 12.423454277286135,
+      "Median AE": 13.5,
+      "RMSE": 15.909284752690263,
+      "MAPE": 15.054602238942632,
+      "R2": 0.936609627976608,
+      "Mean signed error": -12.120150442477875
+    },
+    {
+      "subset": "All",
+      "model": "Train median markup",
+      "n": 1695,
+      "MAE": 8.369320107368287,
+      "Median AE": 7.027272727272724,
+      "RMSE": 10.958019902015042,
+      "MAPE": 11.211564071191768,
+      "R2": 0.9699263486874722,
+      "Mean signed error": 1.696049890065367
+    },
+    {
+      "subset": "All",
+      "model": "Trailing 30-day markup",
+      "n": 1695,
+      "MAE": 4.03889945285968,
+      "Median AE": 1.5,
+      "RMSE": 8.256901635078671,
+      "MAPE": 4.843414251288303,
+      "R2": 0.9829251769384968,
+      "Mean signed error": 0.375818955855644
+    },
+    {
+      "subset": "All",
+      "model": "Linear regression",
+      "n": 1695,
+      "MAE": 7.297594252011617,
+      "Median AE": 5.571335936570492,
+      "RMSE": 9.9518581148398,
+      "MAPE": 12.322419490699334,
+      "R2": 0.9751955077479805,
+      "Mean signed error": -1.5885470657410785
+    },
+    {
+      "subset": "All",
+      "model": "Random forest",
+      "n": 1695,
+      "MAE": 6.677614400282989,
+      "Median AE": 4.575340240766565,
+      "RMSE": 9.993708643356454,
+      "MAPE": 8.368730811012236,
+      "R2": 0.9749864485313976,
+      "Mean signed error": -2.9198123747794464
+    },
+    {
+      "subset": "All",
+      "model": "Gradient boosting",
+      "n": 1695,
+      "MAE": 6.71093335971664,
+      "Median AE": 4.729756384398385,
+      "RMSE": 9.07467758092891,
+      "MAPE": 9.597050366349546,
+      "R2": 0.979375453985406,
+      "Mean signed error": -2.677372194279904
+    },
+    {
+      "subset": "Exclude negative",
+      "model": "Pass-through",
+      "n": 1679,
+      "MAE": 12.38874627754616,
+      "Median AE": 13.5,
+      "RMSE": 15.796532574549293,
+      "MAPE": 15.099293998993243,
+      "R2": 0.9369456987936189,
+      "Mean signed error": -12.38874627754616
+    },
+    {
+      "subset": "Exclude negative",
+      "model": "Train median markup",
+      "n": 1679,
+      "MAE": 8.109619411006646,
+      "Median AE": 7.018181818181816,
+      "RMSE": 10.156364764301099,
+      "MAPE": 11.095864473903488,
+      "R2": 0.9739343978334839,
+      "Mean signed error": 1.372756386391725
+    },
+    {
+      "subset": "Exclude negative",
+      "model": "Trailing 30-day markup",
+      "n": 1679,
+      "MAE": 3.8681351151348684,
+      "Median AE": 1.4723502304147473,
+      "RMSE": 7.620822656930407,
+      "MAPE": 4.754647878318203,
+      "R2": 0.9853244328845484,
+      "Mean signed error": 0.1701473590765945
+    },
+    {
+      "subset": "Exclude negative",
+      "model": "Linear regression",
+      "n": 1679,
+      "MAE": 7.137455126700529,
+      "Median AE": 5.474576569541966,
+      "RMSE": 9.527092274803264,
+      "MAPE": 12.27931626868981,
+      "R2": 0.9770643039052688,
+      "Mean signed error": -1.8333665133178283
+    },
+    {
+      "subset": "Exclude negative",
+      "model": "Random forest",
+      "n": 1679,
+      "MAE": 6.454588827587407,
+      "Median AE": 4.575340240766565,
+      "RMSE": 9.338537133925252,
+      "MAPE": 8.252709527146193,
+      "R2": 0.9779631821283796,
+      "Mean signed error": -3.234296451585213
+    },
+    {
+      "subset": "Exclude negative",
+      "model": "Gradient boosting",
+      "n": 1679,
+      "MAE": 6.56237431067527,
+      "Median AE": 4.658216636466712,
+      "RMSE": 8.648680382340647,
+      "MAPE": 9.523401443510075,
+      "R2": 0.9810987347082564,
+      "Mean signed error": -2.915396930554118
+    },
+    {
+      "subset": "Exclude inverted",
+      "model": "Pass-through",
+      "n": 1685,
+      "MAE": 12.350804154302669,
+      "Median AE": 13.5,
+      "RMSE": 15.766437535688446,
+      "MAPE": 15.031464875704922,
+      "R2": 0.9376824358610486,
+      "Mean signed error": -12.301071216617212
+    },
+    {
+      "subset": "Exclude inverted",
+      "model": "Train median markup",
+      "n": 1685,
+      "MAE": 8.194862785822233,
+      "Median AE": 7.018181818181816,
+      "RMSE": 10.297983336274147,
+      "MAPE": 11.130323795573892,
+      "R2": 0.9734143250984875,
+      "Mean signed error": 1.490534585033833
+    },
+    {
+      "subset": "Exclude inverted",
+      "model": "Trailing 30-day markup",
+      "n": 1685,
+      "MAE": 3.8685363921171865,
+      "Median AE": 1.5,
+      "RMSE": 7.612174978015084,
+      "MAPE": 4.741725313864282,
+      "R2": 0.9854735047761674,
+      "Mean signed error": 0.18371654498256215
+    },
+    {
+      "subset": "Exclude inverted",
+      "model": "Linear regression",
+      "n": 1685,
+      "MAE": 7.178750969785741,
+      "Median AE": 5.541888077235853,
+      "RMSE": 9.56525882406706,
+      "MAPE": 12.282365753485953,
+      "R2": 0.9770629916721526,
+      "Mean signed error": -1.748598148259406
+    },
+    {
+      "subset": "Exclude inverted",
+      "model": "Random forest",
+      "n": 1685,
+      "MAE": 6.526831716950317,
+      "Median AE": 4.575340240766565,
+      "RMSE": 9.433133604947459,
+      "MAPE": 8.29097719348764,
+      "R2": 0.9776922745207617,
+      "Mean signed error": -3.117490763030157
+    },
+    {
+      "subset": "Exclude inverted",
+      "model": "Gradient boosting",
+      "n": 1685,
+      "MAE": 6.589480397358765,
+      "Median AE": 4.658216636466712,
+      "RMSE": 8.673556733990223,
+      "MAPE": 9.537094994005765,
+      "R2": 0.9811401702752283,
+      "Mean signed error": -2.838457368213091
+    },
+    {
+      "subset": "Exclude either",
+      "model": "Pass-through",
+      "n": 1676,
+      "MAE": 12.39212708830549,
+      "Median AE": 13.5,
+      "RMSE": 15.804167018610883,
+      "MAPE": 15.090608324490384,
+      "R2": 0.9369466671191642,
+      "Mean signed error": -12.39212708830549
+    },
+    {
+      "subset": "Exclude either",
+      "model": "Train median markup",
+      "n": 1676,
+      "MAE": 8.116588381529711,
+      "Median AE": 7.018181818181816,
+      "RMSE": 10.1638183832717,
+      "MAPE": 11.103352213240731,
+      "R2": 0.9739217395566768,
+      "Mean signed error": 1.3762584183265765
+    },
+    {
+      "subset": "Exclude either",
+      "model": "Trailing 30-day markup",
+      "n": 1676,
+      "MAE": 3.864310155559343,
+      "Median AE": 1.4548176088617275,
+      "RMSE": 7.623165505859595,
+      "MAPE": 4.745613597938194,
+      "R2": 0.9853298172569052,
+      "Mean signed error": 0.15970308967518934
+    },
+    {
+      "subset": "Exclude either",
+      "model": "Linear regression",
+      "n": 1676,
+      "MAE": 7.143005545985729,
+      "Median AE": 5.49522558774682,
+      "RMSE": 9.533958806643962,
+      "MAPE": 12.287173723085866,
+      "R2": 0.977053768622606,
+      "Mean signed error": -1.8322827976336442
+    },
+    {
+      "subset": "Exclude either",
+      "model": "Random forest",
+      "n": 1676,
+      "MAE": 6.459727058035411,
+      "Median AE": 4.575340240766565,
+      "RMSE": 9.345579124416538,
+      "MAPE": 8.255061156042037,
+      "R2": 0.9779515906309183,
+      "Mean signed error": -3.236384743138277
+    },
+    {
+      "subset": "Exclude either",
+      "model": "Gradient boosting",
+      "n": 1676,
+      "MAE": 6.564064611492291,
+      "Median AE": 4.658216636466712,
+      "RMSE": 8.652876292444022,
+      "MAPE": 9.520766607444662,
+      "R2": 0.9810989550148352,
+      "Mean signed error": -2.9145005048493426
+    }
+  ],
+  "oof_error_bands": {
+    "Chickpea": {
+      "oof_rows": 1200,
+      "oof_mae": 2.3768472014152127,
+      "oof_p90_abs_error": 5.237491997732079,
+      "oof_p90_rel_error": 0.06185927304576034,
+      "absolute_test_coverage_pct": 76.69616519174042,
+      "relative_test_coverage_pct": 86.4306784660767,
+      "test_rows": 339
+    },
+    "Cucumber": {
+      "oof_rows": 1200,
+      "oof_mae": 4.230671123357056,
+      "oof_p90_abs_error": 10.764240882892752,
+      "oof_p90_rel_error": 0.26587352714810414,
+      "absolute_test_coverage_pct": 58.4070796460177,
+      "relative_test_coverage_pct": 61.6519174041298,
+      "test_rows": 339
+    },
+    "Garlic Local": {
+      "oof_rows": 1200,
+      "oof_mae": 7.151348153257092,
+      "oof_p90_abs_error": 18.418198508152337,
+      "oof_p90_rel_error": 0.14890231478398652,
+      "absolute_test_coverage_pct": 84.36578171091446,
+      "relative_test_coverage_pct": 97.93510324483776,
+      "test_rows": 339
+    },
+    "Green Chilli": {
+      "oof_rows": 1196,
+      "oof_mae": 6.287065982067988,
+      "oof_p90_abs_error": 14.294848345914431,
+      "oof_p90_rel_error": 0.1406418196180063,
+      "absolute_test_coverage_pct": 90.56047197640117,
+      "relative_test_coverage_pct": 73.74631268436578,
+      "test_rows": 339
+    },
+    "Sweet Pumpkin": {
+      "oof_rows": 1200,
+      "oof_mae": 1.9894791859716818,
+      "oof_p90_abs_error": 5.289526932604261,
+      "oof_p90_rel_error": 0.19049902244546837,
+      "absolute_test_coverage_pct": 92.62536873156341,
+      "relative_test_coverage_pct": 100.0,
+      "test_rows": 339
+    }
+  },
+  "relative_error_denominator": "train OOF prediction",
+  "train_median_markup_pct": {
+    "Chickpea": 22.58064516129032,
+    "Cucumber": 25.454545454545453,
+    "Garlic Local": 12.045454545454545,
+    "Green Chilli": 11.666666666666666,
+    "Sweet Pumpkin": 25.454545454545453
+  }
+}

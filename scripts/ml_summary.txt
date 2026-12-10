@@ -1,0 +1,140 @@
+Train: 7196 rows, ['2020-07-22', '2024-06-30']. Test: 1695 rows, ['2024-07-01', '2025-06-04'].
+
+Inputs: product_name, wholesale_min, wholesale_max, wholesale_mid, wholesale_spread, wholesale_spread_pct, month, day_of_week, day_of_year, month_sin, month_cos
+
+Train-only pooled OOF metrics
+                        MAE  Median AE      RMSE      MAPE        R2  Mean signed error
+Linear regression  4.554533   2.518845  8.123298  7.259827  0.973028          -0.754843
+Random forest      4.625151   2.157993  8.487100  6.922956  0.970558          -1.423146
+Gradient boosting  4.405828   2.174708  8.389952  6.564919  0.971229          -1.488166
+
+Gradient boosting selected by lowest OOF MAE (4.4058 BDT/kg, 5996 validation rows).
+
+Held-out test metrics (BDT/kg, MAPE in %)
+                              MAE  Median AE       RMSE       MAPE        R2  Mean signed error
+Pass-through            12.423454  13.500000  15.909285  15.054602  0.936610         -12.120150
+Train median markup      8.369320   7.027273  10.958020  11.211564  0.969926           1.696050
+Trailing 30-day markup   4.038899   1.500000   8.256902   4.843414  0.982925           0.375819
+Linear regression        7.297594   5.571336   9.951858  12.322419  0.975196          -1.588547
+Random forest            6.677614   4.575340   9.993709   8.368731  0.974986          -2.919812
+Gradient boosting        6.710933   4.729756   9.074678   9.597050  0.979375          -2.677372
+
+Commodity test comparison
+                                            MAE  Median AE       RMSE       MAPE        R2  Mean signed error  Skill % vs baseline 2
+product       model                                                                                                                 
+Chickpea      Pass-through            15.995575  15.500000  16.221935  13.488754 -1.452373         -15.995575            -107.972865
+              Train median markup      7.691184   8.725806   8.636743   6.249795  0.304846           7.441303               0.000000
+              Trailing 30-day markup   1.733412   1.000000   2.996467   1.445455  0.916324          -0.148253              77.462349
+              Linear regression        3.954193   3.744650   4.563238   3.228137  0.805944           1.933311              48.587985
+              Random forest            3.615230   3.373354   4.469198   3.027305  0.813860          -3.022865              52.995144
+              Gradient boosting        3.887761   3.662626   4.573832   3.279745  0.805042          -1.965857              49.451715
+Cucumber      Pass-through            19.113569  19.000000  20.396060  33.548580 -2.397975         -19.113569             -70.015720
+              Train median markup     11.242237   9.854545  12.544053  19.616571 -0.285297          -9.295173               0.000000
+              Trailing 30-day markup   8.000907   4.355263  12.983931  12.679144 -0.377019           1.148773              28.831715
+              Linear regression       10.184231   9.513423  11.639112  17.179829 -0.106541          -9.375510               9.410986
+              Random forest           10.219510   9.721581  12.101584  17.651060 -0.196223          -8.728344               9.097182
+              Gradient boosting       10.524566   9.014525  12.077382  18.202497 -0.191443          -9.464199               6.383701
+Garlic Local  Pass-through            20.298687  20.000000  22.860727  11.197020  0.753891         -19.472729            -139.906378
+              Train median markup      8.461087   6.443182  12.512979   4.667119  0.926266          -0.058652               0.000000
+              Trailing 30-day markup   7.528067   5.403226  11.405491   4.156024  0.938740           1.231453              11.027184
+              Linear regression       10.823882   7.568897  15.112927   5.973951  0.892442          -7.600508             -27.925436
+              Random forest           11.110409   7.520417  15.023572   6.138323  0.893710          -5.456474             -31.311844
+              Gradient boosting        9.028057   6.192905  12.125224   4.957343  0.930765          -5.881444              -6.700913
+Green Chilli  Pass-through             4.949853   5.000000   7.764708   9.125974  0.982268          -4.259292              50.690772
+              Train median markup     10.038390   5.950000  13.598196   9.996610  0.945615           5.979068               0.000000
+              Trailing 30-day markup   2.359632   0.100000   5.698829   3.727215  0.990448          -0.290713              76.493919
+              Linear regression        6.001904   5.204726   8.409695   7.254127  0.979200           1.578144              40.210488
+              Random forest            6.840476   5.325272  10.157699   8.775042  0.969654           1.358962              31.856839
+              Gradient boosting        6.970954   6.558064   9.298003   8.634164  0.974573           0.781311              30.557046
+Sweet Pumpkin Pass-through             1.759587   2.000000   1.863522   7.912683  0.965506          -1.759587              60.133546
+              Train median markup      4.413703   3.218182   5.192189  15.527725  0.732220           4.413703               0.000000
+              Trailing 30-day markup   0.572479   0.287500   0.871178   2.209233  0.992461          -0.062166              87.029513
+              Linear regression        5.523761   4.688455   6.307281  27.976053  0.604851           5.521828             -25.150247
+              Random forest            1.602447   1.077601   2.015546   6.251923  0.959648           1.249658              63.693828
+              Gradient boosting        3.143328   2.733118   3.389964  12.911503  0.885852           3.143328              28.782527
+
+Price support and markup drift
+               train_low_min  train_low_max  train_high_min  train_high_max  train_mid_min  train_mid_max  train_mean_markup_pct  test_low_min  test_low_max  test_high_min  test_high_max  test_mid_min  test_mid_max  test_mean_markup_pct  outside_train_mid_pct  markup_shift_pp
+product_name                                                                                                                                                                                                                                                                        
+Chickpea                54.0          106.0            59.0           110.0           56.5          108.0              21.687509          85.0         125.0           90.0          130.0          87.5         127.5             15.706465              41.592920        -5.981045
+Cucumber                10.0           70.0            18.0           110.0           15.0           90.0              28.929265          15.0          60.0           30.0          100.0          24.0          70.0             54.050219               0.000000        25.120954
+Garlic Local            30.0          260.0            37.0           290.0           35.0          275.0              11.833813          65.0         220.0          100.0          260.0          82.5         240.0             12.529084               0.000000         0.695271
+Green Chilli            15.0          230.0            20.0           650.0           17.5          350.0               8.517159          25.0         200.0           40.0          320.0          32.5         260.0             10.638744               0.000000         2.121585
+Sweet Pumpkin            8.0           35.0            10.0            45.0            9.0           40.0              19.469192           6.0          42.0           18.0           57.0          12.0          49.5              8.788712              10.914454       -10.680480
+
+Cucumber: 0.0% outside training midpoint range; markup shift +25.12 pp. MAE: linear 10.18, forest 10.22, boosting 10.52 BDT/kg.
+
+Chickpea: 41.6% outside training midpoint range; markup shift -5.98 pp. MAE: linear 3.95, forest 3.62, boosting 3.89 BDT/kg.
+
+Garlic Local: 0.0% outside training midpoint range; markup shift +0.70 pp. MAE: linear 10.82, forest 11.11, boosting 9.03 BDT/kg.
+
+Range overlap and markup shifts are descriptive; they cannot independently establish the cause of errors.
+
+Held-out flag sensitivity
+                                            n        MAE  Median AE       RMSE       MAPE        R2  Mean signed error
+subset           model                                                                                                
+All              Pass-through            1695  12.423454  13.500000  15.909285  15.054602  0.936610         -12.120150
+                 Train median markup     1695   8.369320   7.027273  10.958020  11.211564  0.969926           1.696050
+                 Trailing 30-day markup  1695   4.038899   1.500000   8.256902   4.843414  0.982925           0.375819
+                 Linear regression       1695   7.297594   5.571336   9.951858  12.322419  0.975196          -1.588547
+                 Random forest           1695   6.677614   4.575340   9.993709   8.368731  0.974986          -2.919812
+                 Gradient boosting       1695   6.710933   4.729756   9.074678   9.597050  0.979375          -2.677372
+Exclude negative Pass-through            1679  12.388746  13.500000  15.796533  15.099294  0.936946         -12.388746
+                 Train median markup     1679   8.109619   7.018182  10.156365  11.095864  0.973934           1.372756
+                 Trailing 30-day markup  1679   3.868135   1.472350   7.620823   4.754648  0.985324           0.170147
+                 Linear regression       1679   7.137455   5.474577   9.527092  12.279316  0.977064          -1.833367
+                 Random forest           1679   6.454589   4.575340   9.338537   8.252710  0.977963          -3.234296
+                 Gradient boosting       1679   6.562374   4.658217   8.648680   9.523401  0.981099          -2.915397
+Exclude inverted Pass-through            1685  12.350804  13.500000  15.766438  15.031465  0.937682         -12.301071
+                 Train median markup     1685   8.194863   7.018182  10.297983  11.130324  0.973414           1.490535
+                 Trailing 30-day markup  1685   3.868536   1.500000   7.612175   4.741725  0.985474           0.183717
+                 Linear regression       1685   7.178751   5.541888   9.565259  12.282366  0.977063          -1.748598
+                 Random forest           1685   6.526832   4.575340   9.433134   8.290977  0.977692          -3.117491
+                 Gradient boosting       1685   6.589480   4.658217   8.673557   9.537095  0.981140          -2.838457
+Exclude either   Pass-through            1676  12.392127  13.500000  15.804167  15.090608  0.936947         -12.392127
+                 Train median markup     1676   8.116588   7.018182  10.163818  11.103352  0.973922           1.376258
+                 Trailing 30-day markup  1676   3.864310   1.454818   7.623166   4.745614  0.985330           0.159703
+                 Linear regression       1676   7.143006   5.495226   9.533959  12.287174  0.977054          -1.832283
+                 Random forest           1676   6.459727   4.575340   9.345579   8.255061  0.977952          -3.236385
+                 Gradient boosting       1676   6.564065   4.658217   8.652876   9.520767  0.981099          -2.914501
+
+Ten largest absolute errors (signed error = predicted minus actual)
+           date  product_name  wholesale_mid  retail_mid  is_negative_markup  is_inverted_min_spread   predicted      error
+7269 2024-07-15  Green Chilli          220.0       150.1                True                    True  229.541790  79.441790
+8178 2025-01-13  Garlic Local          135.0       195.0               False                   False  148.764281 -46.235719
+8228 2025-01-23  Garlic Local          225.0       190.0                True                    True  229.538055  39.538055
+8233 2025-01-24  Garlic Local          225.0       190.0                True                    True  229.538055  39.538055
+8238 2025-01-25  Garlic Local          225.0       190.0                True                    True  229.538055  39.538055
+8243 2025-01-26  Garlic Local          225.0       190.0                True                    True  229.538055  39.538055
+7838 2024-11-06  Garlic Local          210.0       250.0               False                   False  221.192905 -28.807095
+7212 2024-07-04      Cucumber           45.0        80.0               False                   False   53.507243 -26.492757
+7217 2024-07-05      Cucumber           45.0        80.0               False                   False   53.507243 -26.492757
+7222 2024-07-06      Cucumber           45.0        80.0               False                   False   53.507243 -26.492757
+
+Top five: 4 negative markup, 4 inverted minimum, 4 with either flag.
+
+Permutation increase in test MAE
+wholesale_mid           25.372206
+wholesale_min           19.520658
+wholesale_max            7.837822
+product_name             0.897825
+day_of_year              0.024578
+month_sin                0.008141
+month_cos                0.000410
+month                    0.000000
+day_of_week              0.000000
+wholesale_spread_pct    -0.003688
+wholesale_spread        -0.052436
+
+Train OOF band calibration and test coverage
+               oof_rows   oof_mae  oof_p90_abs_error  oof_p90_rel_error  absolute_test_coverage_pct  relative_test_coverage_pct  test_rows
+product_name                                                                                                                              
+Chickpea           1200  2.376847           5.237492           0.061859                   76.696165                   86.430678        339
+Cucumber           1200  4.230671          10.764241           0.265874                   58.407080                   61.651917        339
+Garlic Local       1200  7.151348          18.418199           0.148902                   84.365782                   97.935103        339
+Green Chilli       1196  6.287066          14.294848           0.140642                   90.560472                   73.746313        339
+Sweet Pumpkin      1200  1.989479           5.289527           0.190499                   92.625369                  100.000000        339
+
+Production refit: 8891 rows, ['2020-07-22', '2025-06-04']; 23,469 bytes; three reload predictions verified.
+
+Production regressor parameters: {"alpha": 0.9, "ccp_alpha": 0.0, "criterion": "deprecated", "init": null, "learning_rate": 0.1, "loss": "squared_error", "max_depth": 2, "max_features": null, "max_leaf_nodes": null, "min_impurity_decrease": 0.0, "min_samples_leaf": 1, "min_samples_split": 2, "min_weight_fraction_leaf": 0.0, "n_estimators": 80, "n_iter_no_change": null, "random_state": 466, "subsample": 1.0, "tol": 0.0001, "validation_fraction": 0.1, "verbose": 0, "warm_start": false}
