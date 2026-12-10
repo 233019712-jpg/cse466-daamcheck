@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# DaamCheck Project Rules
+venv/
+.env
+*.sqlite3
+db.sqlite3
+data/raw/
+.ipynb_checkpoints/

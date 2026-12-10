@@ -1,0 +1,460 @@
+AgriPriceBD dataset audit | row indices start at 0 within each table
+
+File: data\raw\AgriPriceBD A Daily Market Price Dataset of Agricu\chickpea\chickpea.csv (76.28 KB, 1024 bytes/KB)
+Shape (rows, columns): (1779, 7)
+Exact column names and pandas dtypes
+  'date': str
+  'product name': str
+  'measurement': str
+  'wholesale price minimum': float64
+  'wholesale price maximum': float64
+  'retail price minimum': float64
+  'retail price maximum': float64
+First 3 rows
+         date product name measurement  wholesale price minimum  wholesale price maximum  retail price minimum  retail price maximum
+0  2020-07-22     Chickpea          kg                     58.0                     60.0                  70.0                  76.0
+1  2020-07-23     Chickpea          kg                     58.0                     60.0                  70.0                  76.0
+2  2020-07-24     Chickpea          kg                     58.0                     60.0                  70.0                  76.0
+Last 3 rows
+            date product name measurement  wholesale price minimum  wholesale price maximum  retail price minimum  retail price maximum
+1776  2025-06-02     Chickpea          kg                     85.0                     90.0                  95.0                 110.0
+1777  2025-06-03     Chickpea          kg                     85.0                     90.0                  95.0                 110.0
+1778  2025-06-04     Chickpea          kg                     85.0                     90.0                  95.0                 110.0
+Missing values per column
+date                       0
+product name               0
+measurement                0
+wholesale price minimum    0
+wholesale price maximum    0
+retail price minimum       0
+retail price maximum       0
+Value counts for 'product name'
+  'Chickpea': 1779
+Value counts for 'measurement'
+  'kg': 1659
+  'KG': 120
+Exact duplicate rows beyond first occurrence: 0
+Unparseable non-null dates in 'date': 0
+'date' min: 2020-07-22  max: 2025-06-04
+Missing calendar days (0): 
+Duplicate 'date'+'product name' rows beyond first valid key: 0
+Non-numeric non-null 'wholesale price minimum': 0
+Zero 'wholesale price minimum': 0
+Negative 'wholesale price minimum': 0
+Non-numeric non-null 'wholesale price maximum': 0
+Zero 'wholesale price maximum': 0
+Negative 'wholesale price maximum': 0
+Non-numeric non-null 'retail price minimum': 0
+Zero 'retail price minimum': 0
+Negative 'retail price minimum': 0
+Non-numeric non-null 'retail price maximum': 0
+Zero 'retail price maximum': 0
+Negative 'retail price maximum': 0
+wholesale_min > wholesale_max: 3
+           date product name measurement  wholesale price minimum  wholesale price maximum  retail price minimum  retail price maximum
+453  2021-10-18     Chickpea          kg                     66.0                     65.0                  79.0                  80.0
+454  2021-10-19     Chickpea          kg                     66.0                     65.0                  79.0                  80.0
+455  2021-10-20     Chickpea          kg                     66.0                     65.0                  79.0                  80.0
+retail_min > retail_max: 0
+wholesale_min > retail_min: 0
+
+File: data\raw\AgriPriceBD A Daily Market Price Dataset of Agricu\cucumber\cucumber.csv (74.91 KB, 1024 bytes/KB)
+Shape (rows, columns): (1779, 7)
+Exact column names and pandas dtypes
+  'date': str
+  'product name': str
+  'measurement': str
+  'wholesale price minimum': float64
+  'wholesale price maximum': float64
+  'retail price minimum': float64
+  'retail price maximum': float64
+First 3 rows
+         date product name measurement  wholesale price minimum  wholesale price maximum  retail price minimum  retail price maximum
+0  2020-07-22     Cucumber          kg                     20.0                     30.0                  22.0                  32.0
+1  2020-07-23     Cucumber          kg                     20.0                     30.0                  22.0                  32.0
+2  2020-07-24     Cucumber          kg                     20.0                     30.0                  22.0                  32.0
+Last 3 rows
+            date product name measurement  wholesale price minimum  wholesale price maximum  retail price minimum  retail price maximum
+1776  2025-06-02     Cucumber          kg                     24.0                     40.0                  30.0                  70.0
+1777  2025-06-03     Cucumber          kg                     24.0                     40.0                  30.0                  70.0
+1778  2025-06-04     Cucumber          kg                     30.0                     40.0                  40.0                  80.0
+Missing values per column
+date                       0
+product name               0
+measurement                0
+wholesale price minimum    0
+wholesale price maximum    0
+retail price minimum       0
+retail price maximum       0
+Value counts for 'product name'
+  'Cucumber': 1779
+Value counts for 'measurement'
+  'kg': 1779
+Exact duplicate rows beyond first occurrence: 0
+Unparseable non-null dates in 'date': 0
+'date' min: 2020-07-22  max: 2025-06-04
+Missing calendar days (0): 
+Duplicate 'date'+'product name' rows beyond first valid key: 0
+Non-numeric non-null 'wholesale price minimum': 0
+Zero 'wholesale price minimum': 0
+Negative 'wholesale price minimum': 0
+Non-numeric non-null 'wholesale price maximum': 0
+Zero 'wholesale price maximum': 0
+Negative 'wholesale price maximum': 0
+Non-numeric non-null 'retail price minimum': 0
+Zero 'retail price minimum': 0
+Negative 'retail price minimum': 0
+Non-numeric non-null 'retail price maximum': 0
+Zero 'retail price maximum': 0
+Negative 'retail price maximum': 0
+wholesale_min > wholesale_max: 14
+            date product name measurement  wholesale price minimum  wholesale price maximum  retail price minimum  retail price maximum
+222   2021-03-01     Cucumber          kg                     45.0                     40.0                  44.0                  50.0
+743   2022-08-04     Cucumber          kg                     25.0                     20.0                  31.0                  63.0
+744   2022-08-05     Cucumber          kg                     25.0                     20.0                  31.0                  63.0
+745   2022-08-06     Cucumber          kg                     25.0                     20.0                  31.0                  63.0
+746   2022-08-07     Cucumber          kg                     25.0                     20.0                  31.0                  63.0
+806   2022-10-06     Cucumber          kg                     35.0                     30.0                  31.0                  38.0
+807   2022-10-07     Cucumber          kg                     35.0                     30.0                  31.0                  38.0
+808   2022-10-08     Cucumber          kg                     35.0                     30.0                  31.0                  38.0
+809   2022-10-09     Cucumber          kg                     35.0                     30.0                  31.0                  38.0
+1387  2024-05-09     Cucumber          kg                     60.0                     38.0                  30.0                  60.0
+1388  2024-05-10     Cucumber          kg                     60.0                     38.0                  30.0                  60.0
+1389  2024-05-11     Cucumber          kg                     60.0                     38.0                  30.0                  60.0
+1516  2024-09-15     Cucumber          kg                     34.0                     32.0                  30.0                  60.0
+1517  2024-09-16     Cucumber          kg                     34.0                     32.0                  30.0                  60.0
+retail_min > retail_max: 0
+wholesale_min > retail_min: 18
+            date product name measurement  wholesale price minimum  wholesale price maximum  retail price minimum  retail price maximum
+222   2021-03-01     Cucumber          kg                     45.0                     40.0                  44.0                  50.0
+806   2022-10-06     Cucumber          kg                     35.0                     30.0                  31.0                  38.0
+807   2022-10-07     Cucumber          kg                     35.0                     30.0                  31.0                  38.0
+808   2022-10-08     Cucumber          kg                     35.0                     30.0                  31.0                  38.0
+809   2022-10-09     Cucumber          kg                     35.0                     30.0                  31.0                  38.0
+826   2022-10-26     Cucumber          kg                     28.0                     35.0                  26.0                  35.0
+1387  2024-05-09     Cucumber          kg                     60.0                     38.0                  30.0                  60.0
+1388  2024-05-10     Cucumber          kg                     60.0                     38.0                  30.0                  60.0
+1389  2024-05-11     Cucumber          kg                     60.0                     38.0                  30.0                  60.0
+1415  2024-06-06     Cucumber          kg                     35.0                     35.0                  25.0                  54.0
+1416  2024-06-07     Cucumber          kg                     35.0                     35.0                  25.0                  54.0
+1417  2024-06-08     Cucumber          kg                     35.0                     35.0                  25.0                  54.0
+1418  2024-06-09     Cucumber          kg                     35.0                     35.0                  25.0                  54.0
+1419  2024-06-10     Cucumber          kg                     35.0                     35.0                  25.0                  54.0
+1420  2024-06-11     Cucumber          kg                     35.0                     35.0                  25.0                  54.0
+1421  2024-06-12     Cucumber          kg                     35.0                     35.0                  25.0                  54.0
+1516  2024-09-15     Cucumber          kg                     34.0                     32.0                  30.0                  60.0
+1517  2024-09-16     Cucumber          kg                     34.0                     32.0                  30.0                  60.0
+
+File: data\raw\AgriPriceBD A Daily Market Price Dataset of Agricu\garlic\garlic.csv (85.17 KB, 1024 bytes/KB)
+Shape (rows, columns): (1779, 7)
+Exact column names and pandas dtypes
+  'date': str
+  'product name': str
+  'measurement': str
+  'wholesale price minimum': float64
+  'wholesale price maximum': float64
+  'retail price minimum': float64
+  'retail price maximum': float64
+First 3 rows
+         date  product name measurement  wholesale price minimum  wholesale price maximum  retail price minimum  retail price maximum
+0  2020-07-22  Garlic Local          kg                     70.0                     80.0                  76.0                  86.0
+1  2020-07-23  Garlic Local          kg                     70.0                     80.0                  76.0                  86.0
+2  2020-07-24  Garlic Local          kg                     70.0                     80.0                  76.0                  86.0
+Last 3 rows
+            date  product name measurement  wholesale price minimum  wholesale price maximum  retail price minimum  retail price maximum
+1776  2025-06-02  Garlic Local          kg                     90.0                    120.0                  90.0                 140.0
+1777  2025-06-03  Garlic Local          kg                     95.0                    120.0                  90.0                 140.0
+1778  2025-06-04  Garlic Local          kg                     65.0                    100.0                  90.0                 140.0
+Missing values per column
+date                       0
+product name               0
+measurement                0
+wholesale price minimum    0
+wholesale price maximum    0
+retail price minimum       0
+retail price maximum       0
+Value counts for 'product name'
+  'Garlic Local': 1779
+Value counts for 'measurement'
+  'kg': 1717
+  'KG': 53
+  'Kg': 9
+Exact duplicate rows beyond first occurrence: 0
+Unparseable non-null dates in 'date': 0
+'date' min: 2020-07-22  max: 2025-06-04
+Missing calendar days (0): 
+Duplicate 'date'+'product name' rows beyond first valid key: 0
+Non-numeric non-null 'wholesale price minimum': 0
+Zero 'wholesale price minimum': 0
+Negative 'wholesale price minimum': 0
+Non-numeric non-null 'wholesale price maximum': 0
+Zero 'wholesale price maximum': 0
+Negative 'wholesale price maximum': 0
+Non-numeric non-null 'retail price minimum': 0
+Zero 'retail price minimum': 0
+Negative 'retail price minimum': 0
+Non-numeric non-null 'retail price maximum': 0
+Zero 'retail price maximum': 0
+Negative 'retail price maximum': 0
+wholesale_min > wholesale_max: 0
+retail_min > retail_max: 0
+wholesale_min > retail_min: 34
+            date  product name measurement  wholesale price minimum  wholesale price maximum  retail price minimum  retail price maximum
+466   2021-10-31  Garlic Local          kg                     35.0                     45.0                  34.0                  50.0
+1118  2023-08-14  Garlic Local          kg                    230.0                    260.0                 220.0                 265.0
+1119  2023-08-15  Garlic Local          kg                    230.0                    260.0                 220.0                 265.0
+1120  2023-08-16  Garlic Local          kg                    230.0                    260.0                 220.0                 265.0
+1121  2023-08-17  Garlic Local          kg                    230.0                    260.0                 220.0                 265.0
+1122  2023-08-18  Garlic Local          kg                    230.0                    260.0                 220.0                 265.0
+1123  2023-08-19  Garlic Local          kg                    230.0                    260.0                 220.0                 265.0
+1124  2023-08-20  Garlic Local          kg                    230.0                    260.0                 220.0                 265.0
+1125  2023-08-21  Garlic Local          kg                    230.0                    260.0                 220.0                 265.0
+1126  2023-08-22  Garlic Local          kg                    230.0                    260.0                 225.0                 268.0
+1169  2023-10-04  Garlic Local          kg                    200.0                    230.0                 190.0                 235.0
+1170  2023-10-05  Garlic Local          kg                    200.0                    230.0                 190.0                 235.0
+1171  2023-10-06  Garlic Local          kg                    200.0                    230.0                 190.0                 235.0
+1172  2023-10-07  Garlic Local          kg                    200.0                    230.0                 190.0                 235.0
+1252  2023-12-26  Garlic Local          kg                    240.0                    280.0                 230.0                 285.0
+1253  2023-12-27  Garlic Local          kg                    240.0                    280.0                 230.0                 285.0
+1254  2023-12-28  Garlic Local          kg                    240.0                    280.0                 230.0                 285.0
+1255  2023-12-29  Garlic Local          kg                    240.0                    280.0                 230.0                 285.0
+1256  2023-12-30  Garlic Local          kg                    240.0                    280.0                 230.0                 285.0
+1257  2023-12-31  Garlic Local          kg                    240.0                    280.0                 230.0                 285.0
+1258  2024-01-01  Garlic Local          kg                    250.0                    280.0                 230.0                 285.0
+1259  2024-01-02  Garlic Local          kg                    250.0                    280.0                 230.0                 285.0
+1260  2024-01-03  Garlic Local          kg                    250.0                    280.0                 230.0                 285.0
+1261  2024-01-04  Garlic Local          kg                    250.0                    280.0                 240.0                 290.0
+1262  2024-01-05  Garlic Local          kg                    250.0                    280.0                 240.0                 290.0
+1263  2024-01-06  Garlic Local          kg                    250.0                    280.0                 240.0                 290.0
+1264  2024-01-07  Garlic Local          kg                    250.0                    280.0                 240.0                 290.0
+1265  2024-01-08  Garlic Local          kg                    250.0                    280.0                 220.0                 285.0
+1266  2024-01-09  Garlic Local          kg                    170.0                    190.0                 160.0                 200.0
+1646  2025-01-23  Garlic Local          kg                    190.0                    260.0                 120.0                 260.0
+1647  2025-01-24  Garlic Local          kg                    190.0                    260.0                 120.0                 260.0
+1648  2025-01-25  Garlic Local          kg                    190.0                    260.0                 120.0                 260.0
+1649  2025-01-26  Garlic Local          kg                    190.0                    260.0                 120.0                 260.0
+1777  2025-06-03  Garlic Local          kg                     95.0                    120.0                  90.0                 140.0
+
+File: data\raw\AgriPriceBD A Daily Market Price Dataset of Agricu\green_chilli\green_chilli.csv (82.30 KB, 1024 bytes/KB)
+Shape (rows, columns): (1779, 7)
+Exact column names and pandas dtypes
+  'date': str
+  'product name': str
+  'measurement': str
+  'wholesale price minimum': float64
+  'wholesale price maximum': float64
+  'retail price minimum': float64
+  'retail price maximum': float64
+First 3 rows
+         date product name measurement  wholesale price minimum  wholesale price maximum  retail price minimum  retail price maximum
+0  2020-07-22  Green Chili          kg                    180.0                    185.0                 202.0                 207.0
+1  2020-07-23  Green Chili          kg                    180.0                    185.0                 202.0                 207.0
+2  2020-07-24  Green Chili          kg                    180.0                    185.0                 202.0                 207.0
+Last 3 rows
+            date product name measurement  wholesale price minimum  wholesale price maximum  retail price minimum  retail price maximum
+1776  2025-06-02  Green Chili          kg                     30.0                     55.0                  35.0                  60.0
+1777  2025-06-03  Green Chili          kg                     30.0                     55.0                  35.0                  60.0
+1778  2025-06-04  Green Chili          kg                     30.0                     55.0                  35.0                  60.0
+Missing values per column
+date                       0
+product name               0
+measurement                0
+wholesale price minimum    0
+wholesale price maximum    0
+retail price minimum       0
+retail price maximum       0
+Value counts for 'product name'
+  'Green Chili': 1588
+  'Green Chilli': 191
+Value counts for 'measurement'
+  'kg': 1668
+  'KG': 100
+  'Kg': 10
+  'pcs': 1
+Exact duplicate rows beyond first occurrence: 0
+Unparseable non-null dates in 'date': 0
+'date' min: 2020-07-22  max: 2025-06-04
+Missing calendar days (0): 
+Duplicate 'date'+'product name' rows beyond first valid key: 0
+Non-numeric non-null 'wholesale price minimum': 0
+Zero 'wholesale price minimum': 0
+Negative 'wholesale price minimum': 0
+Non-numeric non-null 'wholesale price maximum': 0
+Zero 'wholesale price maximum': 0
+Negative 'wholesale price maximum': 0
+Non-numeric non-null 'retail price minimum': 0
+Zero 'retail price minimum': 4
+            date  product name measurement  wholesale price minimum  wholesale price maximum  retail price minimum  retail price maximum
+1279  2024-01-22   Green Chili          kg                     64.0                     85.0                   0.0                   0.0
+1280  2024-01-23  Green Chilli          kg                     38.0                     48.0                   0.0                   0.0
+1281  2024-01-24  Green Chilli          kg                     38.0                     48.0                   0.0                   0.0
+1286  2024-01-29  Green Chilli          kg                     94.0                    150.0                   0.0                   0.0
+Negative 'retail price minimum': 0
+Non-numeric non-null 'retail price maximum': 0
+Zero 'retail price maximum': 4
+            date  product name measurement  wholesale price minimum  wholesale price maximum  retail price minimum  retail price maximum
+1279  2024-01-22   Green Chili          kg                     64.0                     85.0                   0.0                   0.0
+1280  2024-01-23  Green Chilli          kg                     38.0                     48.0                   0.0                   0.0
+1281  2024-01-24  Green Chilli          kg                     38.0                     48.0                   0.0                   0.0
+1286  2024-01-29  Green Chilli          kg                     94.0                    150.0                   0.0                   0.0
+Negative 'retail price maximum': 0
+wholesale_min > wholesale_max: 13
+            date  product name measurement  wholesale price minimum  wholesale price maximum  retail price minimum  retail price maximum
+221   2021-02-28   Green Chili          kg                     33.0                     32.0                  34.0                  36.0
+1315  2024-02-27   Green Chili          kg                     90.0                     80.0                  90.0                  80.0
+1316  2024-02-28   Green Chili          kg                     90.0                     80.0                  90.0                  80.0
+1351  2024-04-03   Green Chili          kg                     60.0                     50.0                  60.0                  50.0
+1373  2024-04-25   Green Chili          kg                     45.4                     40.0                  45.4                  40.0
+1374  2024-04-26   Green Chili          kg                     45.4                     40.0                  45.4                  40.0
+1375  2024-04-27   Green Chili          kg                     45.4                     40.0                  45.4                  40.0
+1492  2024-08-22  Green Chilli          kg                    250.0                    200.0                 220.0                 220.0
+1493  2024-08-23  Green Chilli          kg                    250.0                    200.0                 220.0                 220.0
+1494  2024-08-24  Green Chilli          kg                    250.0                    200.0                 220.0                 220.0
+1495  2024-08-25  Green Chilli          kg                    250.0                    200.0                 220.0                 220.0
+1496  2024-08-26  Green Chilli          kg                    250.0                    200.0                 220.0                 220.0
+1526  2024-09-25   Green Chili          kg                     60.2                     60.0                  60.0                 110.0
+retail_min > retail_max: 8
+            date product name measurement  wholesale price minimum  wholesale price maximum  retail price minimum  retail price maximum
+1315  2024-02-27  Green Chili          kg                     90.0                     80.0                  90.0                  80.0
+1316  2024-02-28  Green Chili          kg                     90.0                     80.0                  90.0                  80.0
+1351  2024-04-03  Green Chili          kg                     60.0                     50.0                  60.0                  50.0
+1373  2024-04-25  Green Chili          kg                     45.4                     40.0                  45.4                  40.0
+1374  2024-04-26  Green Chili          kg                     45.4                     40.0                  45.4                  40.0
+1375  2024-04-27  Green Chili          kg                     45.4                     40.0                  45.4                  40.0
+1384  2024-05-06  Green Chili          kg                     60.2                     70.0                 100.0                  70.0
+1398  2024-05-20  Green Chili          kg                     49.5                     49.5                 110.0                 100.0
+wholesale_min > retail_min: 33
+            date  product name measurement  wholesale price minimum  wholesale price maximum  retail price minimum  retail price maximum
+181   2021-01-19   Green Chili          kg                     60.0                     90.0                  56.0                  78.0
+207   2021-02-14   Green Chili          kg                     60.0                     80.0                  34.0                  45.0
+222   2021-03-01  Green Chilli          kg                     70.0                     80.0                  34.0                  45.0
+350   2021-07-07   Green Chili          kg                     22.0                     28.0                  20.0                  25.0
+424   2021-09-19  Green Chilli          kg                     67.0                     67.0                  60.0                  80.0
+425   2021-09-20  Green Chilli          kg                     67.0                     67.0                  60.0                  80.0
+743   2022-08-04   Green Chili          kg                    179.0                    202.0                 160.0                 180.0
+744   2022-08-05   Green Chili          kg                    179.0                    202.0                 160.0                 180.0
+745   2022-08-06   Green Chili          kg                    179.0                    202.0                 160.0                 180.0
+746   2022-08-07   Green Chili          kg                    179.0                    202.0                 160.0                 180.0
+890   2022-12-29   Green Chili          kg                     45.0                     56.0                  40.0                  50.0
+891   2022-12-30   Green Chili          kg                     45.0                     56.0                  40.0                  50.0
+892   2022-12-31   Green Chili          kg                     45.0                     56.0                  40.0                  50.0
+957   2023-03-06   Green Chili          kg                     56.0                     78.0                  50.0                  70.0
+985   2023-04-03   Green Chili          kg                     39.0                     62.0                  35.0                  55.0
+1029  2023-05-17   Green Chili          kg                    112.0                    146.0                 100.0                 130.0
+1258  2024-01-01   Green Chili          kg                     60.0                     80.0                  28.0                  80.0
+1259  2024-01-02   Green Chili          kg                     60.0                     80.0                  28.0                  80.0
+1279  2024-01-22   Green Chili          kg                     64.0                     85.0                   0.0                   0.0
+1280  2024-01-23  Green Chilli          kg                     38.0                     48.0                   0.0                   0.0
+1281  2024-01-24  Green Chilli          kg                     38.0                     48.0                   0.0                   0.0
+1286  2024-01-29  Green Chilli          kg                     94.0                    150.0                   0.0                   0.0
+1363  2024-04-15   Green Chili          kg                     80.0                    100.0                  60.2                 100.0
+1364  2024-04-16   Green Chili          kg                     80.0                    100.0                  60.2                 100.0
+1454  2024-07-15   Green Chili          kg                    200.0                    240.0                  60.2                 240.0
+1492  2024-08-22  Green Chilli          kg                    250.0                    200.0                 220.0                 220.0
+1493  2024-08-23  Green Chilli          kg                    250.0                    200.0                 220.0                 220.0
+1494  2024-08-24  Green Chilli          kg                    250.0                    200.0                 220.0                 220.0
+1495  2024-08-25  Green Chilli          kg                    250.0                    200.0                 220.0                 220.0
+1496  2024-08-26  Green Chilli          kg                    250.0                    200.0                 220.0                 220.0
+1526  2024-09-25   Green Chili          kg                     60.2                     60.0                  60.0                 110.0
+1566  2024-11-04   Green Chili          kg                     70.5                     80.0                  70.0                  80.0
+1609  2024-12-17   Green Chili          kg                     50.0                     70.0                  40.0                  70.0
+
+File: data\raw\AgriPriceBD A Daily Market Price Dataset of Agricu\sweet_pumpkin\sweet_pumpkin.csv (83.40 KB, 1024 bytes/KB)
+Shape (rows, columns): (1779, 7)
+Exact column names and pandas dtypes
+  'date': str
+  'product name': str
+  'measurement': str
+  'wholesale price minimum': float64
+  'wholesale price maximum': float64
+  'retail price minimum': float64
+  'retail price maximum': float64
+First 3 rows
+         date   product name measurement  wholesale price minimum  wholesale price maximum  retail price minimum  retail price maximum
+0  2020-07-22  Sweet Pumpkin          kg                     12.0                     15.0                  13.0                  16.0
+1  2020-07-23  Sweet Pumpkin          kg                     12.0                     15.0                  13.0                  16.0
+2  2020-07-24  Sweet Pumpkin          kg                     12.0                     15.0                  13.0                  16.0
+Last 3 rows
+            date   product name measurement  wholesale price minimum  wholesale price maximum  retail price minimum  retail price maximum
+1776  2025-06-02  Sweet Pumpkin          kg                      8.0                     18.0                  10.0                  20.0
+1777  2025-06-03  Sweet Pumpkin          kg                      8.0                     18.0                  10.0                  20.0
+1778  2025-06-04  Sweet Pumpkin          kg                      8.0                     18.0                  10.0                  20.0
+Missing values per column
+date                       0
+product name               0
+measurement                0
+wholesale price minimum    0
+wholesale price maximum    0
+retail price minimum       0
+retail price maximum       0
+Value counts for 'product name'
+  'Sweet Pumpkin': 1779
+Value counts for 'measurement'
+  'kg': 1779
+Exact duplicate rows beyond first occurrence: 0
+Unparseable non-null dates in 'date': 0
+'date' min: 2020-07-22  max: 2025-06-04
+Missing calendar days (0): 
+Duplicate 'date'+'product name' rows beyond first valid key: 0
+Non-numeric non-null 'wholesale price minimum': 0
+Zero 'wholesale price minimum': 0
+Negative 'wholesale price minimum': 0
+Non-numeric non-null 'wholesale price maximum': 0
+Zero 'wholesale price maximum': 0
+Negative 'wholesale price maximum': 0
+Non-numeric non-null 'retail price minimum': 0
+Zero 'retail price minimum': 0
+Negative 'retail price minimum': 0
+Non-numeric non-null 'retail price maximum': 0
+Zero 'retail price maximum': 0
+Negative 'retail price maximum': 0
+wholesale_min > wholesale_max: 0
+retail_min > retail_max: 0
+wholesale_min > retail_min: 2
+           date   product name measurement  wholesale price minimum  wholesale price maximum  retail price minimum  retail price maximum
+384  2021-08-10  Sweet Pumpkin          kg                     15.0                     18.0                  12.0                  19.0
+385  2021-08-11  Sweet Pumpkin          kg                     15.0                     18.0                  12.0                  19.0
+
+Combined summary across all successfully audited tables
+Files found: 5 | Tables audited: 5 | Files with errors: 0
+Shape (rows, columns): (8895, 7)
+Missing values per column
+date                       0
+product name               0
+measurement                0
+wholesale price minimum    0
+wholesale price maximum    0
+retail price minimum       0
+retail price maximum       0
+Value counts for 'product name'
+  'Chickpea': 1779
+  'Cucumber': 1779
+  'Garlic Local': 1779
+  'Sweet Pumpkin': 1779
+  'Green Chili': 1588
+  'Green Chilli': 191
+Value counts for 'measurement'
+  'kg': 8602
+  'KG': 273
+  'Kg': 19
+  'pcs': 1
+Exact duplicate rows beyond first occurrence: 0
+Unparseable non-null dates in 'date': 0
+'date' min: 2020-07-22  max: 2025-06-04
+Missing calendar days (0): 
+Duplicate 'date'+'product name' rows beyond first valid key: 0
+Non-numeric non-null 'wholesale price minimum': 0
+Zero 'wholesale price minimum': 0
+Negative 'wholesale price minimum': 0
+Non-numeric non-null 'wholesale price maximum': 0
+Zero 'wholesale price maximum': 0
+Negative 'wholesale price maximum': 0
+Non-numeric non-null 'retail price minimum': 0
+Zero 'retail price minimum': 4
+Negative 'retail price minimum': 0
+Non-numeric non-null 'retail price maximum': 0
+Zero 'retail price maximum': 4
+Negative 'retail price maximum': 0
+wholesale_min > wholesale_max: 30
+retail_min > retail_max: 8
+wholesale_min > retail_min: 87
