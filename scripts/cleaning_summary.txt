@@ -1,0 +1,140 @@
+data\raw\AgriPriceBD A Daily Market Price Dataset of Agricu\chickpea\chickpea.csv: 1779 rows
+data\raw\AgriPriceBD A Daily Market Price Dataset of Agricu\cucumber\cucumber.csv: 1779 rows
+data\raw\AgriPriceBD A Daily Market Price Dataset of Agricu\garlic\garlic.csv: 1779 rows
+data\raw\AgriPriceBD A Daily Market Price Dataset of Agricu\green_chilli\green_chilli.csv: 1779 rows
+data\raw\AgriPriceBD A Daily Market Price Dataset of Agricu\sweet_pumpkin\sweet_pumpkin.csv: 1779 rows
+Before: 8895 x 7
+Original product_name counts: {'Chickpea': 1779, 'Cucumber': 1779, 'Garlic Local': 1779, 'Sweet Pumpkin': 1779, 'Green Chili': 1588, 'Green Chilli': 191}
+Original measurement counts: {'kg': 8602, 'KG': 273, 'Kg': 19, 'pcs': 1}
+Original pcs rows:
+      date product_name measurement  wholesale_min  wholesale_max  retail_min  retail_max
+2022-07-20  Green Chili         pcs           90.0          120.0        90.0       120.0
+Original unit check, +/-3 days around 2022-07-20:
+      date product_name measurement  wholesale_min  wholesale_max  retail_min  retail_max
+2022-07-17  Green Chili          KG          100.0          140.0       100.0       140.0
+2022-07-18  Green Chili          kg          100.0          120.0       112.0       134.0
+2022-07-19  Green Chili          kg          100.0          120.0       112.0       134.0
+2022-07-20  Green Chili         pcs           90.0          120.0        90.0       120.0
+2022-07-21  Green Chili          kg          100.0          120.0       112.0       134.0
+2022-07-22  Green Chili          kg          100.0          120.0       112.0       134.0
+2022-07-23  Green Chili          kg          100.0          120.0       112.0       134.0
+Adjacent kg observations:
+      date product_name measurement  wholesale_min  wholesale_max  retail_min  retail_max
+2022-07-19  Green Chili          kg          100.0          120.0       112.0       134.0
+2022-07-21  Green Chili          kg          100.0          120.0       112.0       134.0
+Before wholesale-only swap, +/-3 days around 2021-10-18:
+      date product_name measurement  wholesale_min  wholesale_max  retail_min  retail_max
+2021-10-15     Chickpea          kg           63.0           65.0        77.0        83.0
+2021-10-16     Chickpea          kg           63.0           65.0        77.0        83.0
+2021-10-17     Chickpea          kg           63.0           65.0        77.0        83.0
+2021-10-18     Chickpea          kg           66.0           65.0        79.0        80.0
+2021-10-19     Chickpea          kg           66.0           65.0        79.0        80.0
+2021-10-20     Chickpea          kg           66.0           65.0        79.0        80.0
+2021-10-21     Chickpea          kg           63.0           65.0        73.0        81.0
+After wholesale-only swap (other market untouched), +/-3 days around 2021-10-18:
+      date product_name measurement  wholesale_min  wholesale_max  retail_min  retail_max
+2021-10-15     Chickpea          kg           63.0           65.0        77.0        83.0
+2021-10-16     Chickpea          kg           63.0           65.0        77.0        83.0
+2021-10-17     Chickpea          kg           63.0           65.0        77.0        83.0
+2021-10-18     Chickpea          kg           65.0           66.0        79.0        80.0
+2021-10-19     Chickpea          kg           65.0           66.0        79.0        80.0
+2021-10-20     Chickpea          kg           65.0           66.0        79.0        80.0
+2021-10-21     Chickpea          kg           63.0           65.0        73.0        81.0
+wholesale min/max rows swapped: 30
+Before retail-only swap, +/-3 days around 2024-02-27:
+      date product_name measurement  wholesale_min  wholesale_max  retail_min  retail_max
+2024-02-24 Green Chilli          kg           80.0           80.0        80.0        80.0
+2024-02-25 Green Chilli          kg           80.0          100.0        80.0       100.0
+2024-02-26 Green Chilli          kg           80.0          100.0        80.0       100.0
+2024-02-27 Green Chilli          kg           80.0           90.0        90.0        80.0
+2024-02-28 Green Chilli          kg           80.0           90.0        90.0        80.0
+2024-02-29 Green Chilli          kg           40.0           50.0        40.0        50.0
+2024-03-01 Green Chilli          kg           40.0           50.0        40.0        50.0
+After retail-only swap (other market untouched), +/-3 days around 2024-02-27:
+      date product_name measurement  wholesale_min  wholesale_max  retail_min  retail_max
+2024-02-24 Green Chilli          kg           80.0           80.0        80.0        80.0
+2024-02-25 Green Chilli          kg           80.0          100.0        80.0       100.0
+2024-02-26 Green Chilli          kg           80.0          100.0        80.0       100.0
+2024-02-27 Green Chilli          kg           80.0           90.0        80.0        90.0
+2024-02-28 Green Chilli          kg           80.0           90.0        80.0        90.0
+2024-02-29 Green Chilli          kg           40.0           50.0        40.0        50.0
+2024-03-01 Green Chilli          kg           40.0           50.0        40.0        50.0
+retail min/max rows swapped: 8
+Zero retail, +/-3 days around 2024-01-22:
+      date product_name measurement  wholesale_min  wholesale_max  retail_min  retail_max
+2024-01-19 Green Chilli          kg           62.0           62.0        62.0        62.0
+2024-01-20 Green Chilli          kg           62.0           62.0        62.0        62.0
+2024-01-21 Green Chilli          kg           62.0           62.0        62.0        62.0
+2024-01-22 Green Chilli          kg           64.0           85.0         0.0         0.0
+2024-01-23 Green Chilli          kg           38.0           48.0         0.0         0.0
+2024-01-24 Green Chilli          kg           38.0           48.0         0.0         0.0
+2024-01-25 Green Chilli          kg           60.0           80.0        60.0        80.0
+Zero retail, +/-3 days around 2024-01-23:
+      date product_name measurement  wholesale_min  wholesale_max  retail_min  retail_max
+2024-01-20 Green Chilli          kg           62.0           62.0        62.0        62.0
+2024-01-21 Green Chilli          kg           62.0           62.0        62.0        62.0
+2024-01-22 Green Chilli          kg           64.0           85.0         0.0         0.0
+2024-01-23 Green Chilli          kg           38.0           48.0         0.0         0.0
+2024-01-24 Green Chilli          kg           38.0           48.0         0.0         0.0
+2024-01-25 Green Chilli          kg           60.0           80.0        60.0        80.0
+2024-01-26 Green Chilli          kg           60.0           80.0        60.0        80.0
+Zero retail, +/-3 days around 2024-01-24:
+      date product_name measurement  wholesale_min  wholesale_max  retail_min  retail_max
+2024-01-21 Green Chilli          kg           62.0           62.0        62.0        62.0
+2024-01-22 Green Chilli          kg           64.0           85.0         0.0         0.0
+2024-01-23 Green Chilli          kg           38.0           48.0         0.0         0.0
+2024-01-24 Green Chilli          kg           38.0           48.0         0.0         0.0
+2024-01-25 Green Chilli          kg           60.0           80.0        60.0        80.0
+2024-01-26 Green Chilli          kg           60.0           80.0        60.0        80.0
+2024-01-27 Green Chilli          kg           60.0           80.0        60.0        80.0
+Zero retail, +/-3 days around 2024-01-29:
+      date product_name measurement  wholesale_min  wholesale_max  retail_min  retail_max
+2024-01-26 Green Chilli          kg           60.0           80.0        60.0        80.0
+2024-01-27 Green Chilli          kg           60.0           80.0        60.0        80.0
+2024-01-28 Green Chilli          kg           60.0           80.0        60.0        80.0
+2024-01-29 Green Chilli          kg           94.0          150.0         0.0         0.0
+2024-01-30 Green Chilli          kg           85.0           88.0        85.0        88.0
+2024-01-31 Green Chilli          kg           95.0           95.0        95.0        95.0
+2024-02-01 Green Chilli          kg          180.0          200.0       180.0       200.0
+Spike, +/-3 days around 2024-11-05:
+      date product_name measurement  wholesale_min  wholesale_max  retail_min  retail_max
+2024-11-02 Green Chilli          kg          110.0          140.0       110.0       140.0
+2024-11-03 Green Chilli          kg          100.0          100.0       100.0       100.0
+2024-11-04 Green Chilli          kg           70.5           80.0        70.0        80.0
+2024-11-05 Green Chilli          kg          200.0          320.0       200.0       320.0
+2024-11-06 Green Chilli          kg           90.0          120.0        90.0       120.0
+2024-11-07 Green Chilli          kg          110.0          130.0       110.0       130.0
+2024-11-08 Green Chilli          kg          110.0          130.0       110.0       130.0
+Green Chilli retail midpoint: 75 -> 260 -> 105 BDT/kg on Nov 4-6. Isolated spike; digitisation error cannot be established from neighbors.
+Dropped 4 nonpositive retail rows:
+      date product_name measurement  wholesale_min  wholesale_max  retail_min  retail_max
+2024-01-22 Green Chilli          kg           64.0           85.0         0.0         0.0
+2024-01-23 Green Chilli          kg           38.0           48.0         0.0         0.0
+2024-01-24 Green Chilli          kg           38.0           48.0         0.0         0.0
+2024-01-29 Green Chilli          kg           94.0          150.0         0.0         0.0
+Retained rows with retail_min < wholesale_min: 72
+pcs prices are kg-scale; matching retail and wholesale bounds suggest a unit typo. Excluding this row changes mean Green Chilli retail price by -0.0113%.
+2020-07-22 to 2025-06-04: 1779 consecutive calendar days, 0 missing dates across products.
+Final columns and pandas dtypes:
+date                      datetime64[us]
+product_name                         str
+measurement                          str
+wholesale_min                    float64
+wholesale_max                    float64
+retail_min                       float64
+retail_max                       float64
+wholesale_mid                    float64
+retail_mid                       float64
+markup_bdt                       float64
+is_inverted_min_spread              bool
+is_negative_markup                  bool
+markup_pct                       float64
+wholesale_spread                 float64
+retail_spread                    float64
+year                               int32
+month                              int32
+day_of_week                        int32
+Final product counts: {'Chickpea': 1779, 'Cucumber': 1779, 'Garlic Local': 1779, 'Sweet Pumpkin': 1779, 'Green Chilli': 1775}
+Final measurement: kg
+Missing cells after cleaning: 0
+Final shape: 8891 x 18
