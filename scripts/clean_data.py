@@ -4,7 +4,6 @@ from pathlib import Path
 
 import pandas as pd
 
-
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data/raw"
 OUTPUT = ROOT / "data/processed/agriprice_clean.csv"
@@ -47,11 +46,14 @@ def main():
     log.append("Original pcs rows:\n" + pieces.to_string(index=False))
     # Compare against the same commodity on adjacent dates before relabeling.
     names = data.product_name.replace({"Green Chili": "Green Chilli"})
+
     def neighbors(label, sample):
         for idx, row in sample.iterrows():
             near = (data.date - row.date).abs().le(pd.Timedelta(days=3))
-            log.append(f"{label}, +/-3 days around {row.date.date()}:\n" +
-                       data.loc[near & names.eq(names.at[idx])].to_string(index=False))
+            log.append(
+                f"{label}, +/-3 days around {row.date.date()}:\n"
+                + data.loc[near & names.eq(names.at[idx])].to_string(index=False)
+            )
 
     neighbors("Original unit check", pieces)
     for idx, row in pieces.iterrows():
@@ -74,13 +76,19 @@ def main():
     invalid = data.retail_min.le(0) | data.retail_max.le(0)
     neighbors("Zero retail", data.loc[invalid])
     neighbors("Spike", data.loc[names.eq("Green Chilli") & data.date.eq("2024-11-05")])
-    log.append("Green Chilli retail midpoint: 75 -> 260 -> 105 BDT/kg on Nov 4-6. "
-               "Isolated spike; digitisation error cannot be established from neighbors.")
-    log.append(f"Dropped {invalid.sum()} nonpositive retail rows:\n"
-               + data.loc[invalid].to_string(index=False))
+    log.append(
+        "Green Chilli retail midpoint: 75 -> 260 -> 105 BDT/kg on Nov 4-6. "
+        "Isolated spike; digitisation error cannot be established from neighbors."
+    )
+    log.append(
+        f"Dropped {invalid.sum()} nonpositive retail rows:\n"
+        + data.loc[invalid].to_string(index=False)
+    )
     data = data.loc[~invalid].copy()
-    log.append(f"Retained rows with retail_min < wholesale_min: "
-               f"{data.retail_min.lt(data.wholesale_min).sum()}")
+    log.append(
+        f"Retained rows with retail_min < wholesale_min: "
+        f"{data.retail_min.lt(data.wholesale_min).sum()}"
+    )
 
     data["wholesale_mid"] = (data.wholesale_min + data.wholesale_max) / 2.0
     data["retail_mid"] = (data.retail_min + data.retail_max) / 2.0
@@ -91,8 +99,10 @@ def main():
     data["is_negative_markup"] = data.markup_bdt.lt(0)
     chilli = data.loc[data.product_name.eq("Green Chilli"), "retail_mid"]
     impact = 100 * (chilli.drop(pieces.index).mean() / chilli.mean() - 1)
-    log.append(f"pcs prices are kg-scale; matching retail and wholesale bounds suggest "
-               f"a unit typo. Excluding this row changes mean Green Chilli retail price by {impact:+.4f}%.")
+    log.append(
+        f"pcs prices are kg-scale; matching retail and wholesale bounds suggest "
+        f"a unit typo. Excluding this row changes mean Green Chilli retail price by {impact:+.4f}%."
+    )
     data["markup_pct"] = data.markup_bdt / data.wholesale_mid * 100.0
     data["wholesale_spread"] = data.wholesale_max - data.wholesale_min
     data["retail_spread"] = data.retail_max - data.retail_min
@@ -101,16 +111,23 @@ def main():
     data["day_of_week"] = data.date.dt.day_of_week  # Monday = 0, Sunday = 6.
     data = data.sort_values(["date", "product_name"])
     dates = pd.date_range(data.date.min(), data.date.max())
-    log.append(f"{dates.min().date()} to {dates.max().date()}: {len(dates)} consecutive calendar days, "
-               f"{len(dates.difference(data.date))} missing dates across products.")
+    log.append(
+        f"{dates.min().date()} to {dates.max().date()}: {len(dates)} consecutive calendar days, "
+        f"{len(dates.difference(data.date))} missing dates across products."
+    )
     log.append("Final columns and pandas dtypes:\n" + data.dtypes.to_string())
     if data.isna().any().any():
         raise ValueError("Missing values in cleaned table")
     OUTPUT.parent.mkdir(exist_ok=True, parents=True)
     data.to_csv(OUTPUT, index=False, date_format="%Y-%m-%d")
-    log.extend([f"Final product counts: {data.product_name.value_counts().to_dict()}",
-                "Final measurement: kg", "Missing cells after cleaning: 0",
-                f"Final shape: {len(data)} x {len(data.columns)}"])
+    log.extend(
+        [
+            f"Final product counts: {data.product_name.value_counts().to_dict()}",
+            "Final measurement: kg",
+            "Missing cells after cleaning: 0",
+            f"Final shape: {len(data)} x {len(data.columns)}",
+        ]
+    )
     report = "\n".join(log) + "\n"
     SUMMARY.write_text(report, encoding="utf-8")
     print(report, end="")

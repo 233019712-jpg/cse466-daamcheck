@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Market price records</h1>
+<dl class="row mt-4">
+  <dt class="col-sm-4">Historical records</dt><dd class="col-sm-8">{{ historical_count }}</dd>
+  <dt class="col-sm-4">Fresh DAM records</dt><dd class="col-sm-8">{{ fresh_count }}</dd>
+</dl>
+{% endblock %}

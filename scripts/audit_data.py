@@ -6,7 +6,6 @@ from pathlib import Path
 
 import pandas as pd
 
-
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 REPORT = ROOT / "scripts" / "audit_report.txt"
@@ -17,8 +16,11 @@ def audit(frame, emit, detail=True):
     products = [c for c in frame if words[c] & {"commodity", "product", "item"}]
     units = [c for c in frame if words[c] & {"measurement", "unit", "units"}]
     dates = [c for c in frame if "date" in words[c]]
-    prices = {c: pd.to_numeric(frame[c], errors="coerce") for c in frame
-              if words[c] & {"price", "wholesale", "retail"}}
+    prices = {
+        c: pd.to_numeric(frame[c], errors="coerce")
+        for c in frame
+        if words[c] & {"price", "wholesale", "retail"}
+    }
 
     def rows(label, mask):
         emit(f"{label}: {mask.sum()}")
@@ -40,22 +42,30 @@ def audit(frame, emit, detail=True):
 
     emit(f"Exact duplicate rows beyond first occurrence: {frame.duplicated().sum()}")
     if not dates or not products:
-        emit("Duplicate date+product check unavailable (missing date or product column)")
+        emit(
+            "Duplicate date+product check unavailable (missing date or product column)"
+        )
     for col in dates:
-        days = pd.to_datetime(frame[col].astype("string"), format="mixed",
-                              errors="coerce").dt.normalize()
+        days = pd.to_datetime(
+            frame[col].astype("string"), format="mixed", errors="coerce"
+        ).dt.normalize()
         rows(f"Unparseable non-null dates in {col!r}", days.isna() & frame[col].notna())
         observed = pd.DatetimeIndex(days.dropna().unique()).sort_values()
         if len(observed):
             first, last = observed[0], observed[-1]
             gaps = pd.date_range(first, last).difference(observed)
             emit(f"{col!r} min: {first.date()}  max: {last.date()}")
-            emit(f"Missing calendar days ({len(gaps)}): " + ", ".join(gaps.strftime("%Y-%m-%d")))
+            emit(
+                f"Missing calendar days ({len(gaps)}): "
+                + ", ".join(gaps.strftime("%Y-%m-%d"))
+            )
         else:
             emit(f"No parseable dates in {col!r} for range or calendar checks")
         for product in products:
             keys = pd.concat([days, frame[product]], axis=1).dropna()
-            emit(f"Duplicate {col!r}+{product!r} rows beyond first valid key: {keys.duplicated().sum()}")
+            emit(
+                f"Duplicate {col!r}+{product!r} rows beyond first valid key: {keys.duplicated().sum()}"
+            )
 
     if not prices:
         emit("No price columns detected")
@@ -66,12 +76,18 @@ def audit(frame, emit, detail=True):
 
     bounds = {}
     for market in ("wholesale", "retail"):
-        for bound, aliases in [("min", {"min", "minimum"}), ("max", {"max", "maximum"})]:
+        for bound, aliases in [
+            ("min", {"min", "minimum"}),
+            ("max", {"max", "maximum"}),
+        ]:
             matches = [c for c in prices if market in words[c] and words[c] & aliases]
             if len(matches) == 1:
                 bounds[f"{market}_{bound}"] = prices[matches[0]]
-    for greater, lesser in [("wholesale_min", "wholesale_max"), ("retail_min", "retail_max"),
-                            ("wholesale_min", "retail_min")]:
+    for greater, lesser in [
+        ("wholesale_min", "wholesale_max"),
+        ("retail_min", "retail_max"),
+        ("wholesale_min", "retail_min"),
+    ]:
         rule = f"{greater} > {lesser}"
         if greater in bounds and lesser in bounds:
             rows(rule, bounds[greater].gt(bounds[lesser]))
@@ -80,18 +96,25 @@ def audit(frame, emit, detail=True):
 
 
 def main():
-    files = sorted(p for p in RAW.rglob("*") if p.is_file() and p.suffix.lower() in {".csv", ".xlsx"})
+    files = sorted(
+        p
+        for p in RAW.rglob("*")
+        if p.is_file() and p.suffix.lower() in {".csv", ".xlsx"}
+    )
     frames = []
     failures = 0
     sys.stdout.reconfigure(errors="backslashreplace")
     with REPORT.open("w", encoding="utf-8") as report:
+
         def emit(message):
             print(message)
             print(message, file=report)
 
         emit("AgriPriceBD dataset audit | row indices start at 0 within each table")
         for path in files:
-            emit(f"\nFile: {path.relative_to(ROOT)} ({path.stat().st_size / 1024:.2f} KB, 1024 bytes/KB)")
+            emit(
+                f"\nFile: {path.relative_to(ROOT)} ({path.stat().st_size / 1024:.2f} KB, 1024 bytes/KB)"
+            )
             try:
                 if path.suffix.lower() == ".csv":
                     tables = {None: pd.read_csv(path)}
@@ -107,7 +130,9 @@ def main():
                 emit(f"ERROR: {type(exc).__name__}: {exc}")
 
         emit("\nCombined summary across all successfully audited tables")
-        emit(f"Files found: {len(files)} | Tables audited: {len(frames)} | Files with errors: {failures}")
+        emit(
+            f"Files found: {len(files)} | Tables audited: {len(frames)} | Files with errors: {failures}"
+        )
         if frames:
             audit(pd.concat(frames, ignore_index=True), emit, detail=False)
     return int(bool(failures))

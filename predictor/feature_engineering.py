@@ -5,8 +5,16 @@ import pandas as pd
 
 CATEGORICAL_FEATURES = ["product_name"]
 NUMERIC_FEATURES = [
-    "wholesale_min", "wholesale_max", "wholesale_mid", "wholesale_spread",
-    "wholesale_spread_pct", "month", "day_of_week", "day_of_year", "month_sin", "month_cos",
+    "wholesale_min",
+    "wholesale_max",
+    "wholesale_mid",
+    "wholesale_spread",
+    "wholesale_spread_pct",
+    "month",
+    "day_of_week",
+    "day_of_year",
+    "month_sin",
+    "month_cos",
 ]
 
 
@@ -23,7 +31,9 @@ def engineer_features(df: pd.DataFrame) -> pd.DataFrame:
         raise ValueError("Wholesale bounds must be finite")
     x["wholesale_mid"] = (x.wholesale_min + x.wholesale_max) / 2.0
     x["wholesale_spread"] = x.wholesale_max - x.wholesale_min
-    x["wholesale_spread_pct"] = (x.wholesale_spread / x.wholesale_mid.replace(0, np.nan)).fillna(0.0)
+    x["wholesale_spread_pct"] = (
+        x.wholesale_spread / x.wholesale_mid.replace(0, np.nan)
+    ).fillna(0.0)
     x["month"] = date.dt.month
     x["day_of_week"] = date.dt.day_of_week
     x["day_of_year"] = date.dt.day_of_year

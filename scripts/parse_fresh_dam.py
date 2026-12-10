@@ -16,15 +16,23 @@ def normalize(text):
     return unicodedata.normalize("NFC", " ".join(text.split())).translate(DIGITS)
 
 
-PRODUCTS = {normalize(k): v for k, v in {
-    "ছোলা (আস্ত)": "Chickpea", "শসা-দেশি": "Cucumber",
-    "রসুন (দেশীয়)": "Garlic Local", "রসুন (দেশীয়) -বড়": "Garlic Local",
-    "কাঁচা মরিচ (দেশীয়)": "Green Chilli", "মিষ্টি কুমড়া": "Sweet Pumpkin",
-}.items()}
+PRODUCTS = {
+    normalize(k): v
+    for k, v in {
+        "ছোলা (আস্ত)": "Chickpea",
+        "শসা-দেশি": "Cucumber",
+        "রসুন (দেশীয়)": "Garlic Local",
+        "রসুন (দেশীয়) -বড়": "Garlic Local",
+        "কাঁচা মরিচ (দেশীয়)": "Green Chilli",
+        "মিষ্টি কুমড়া": "Sweet Pumpkin",
+    }.items()
+}
 
 
 def bounds(text, divisor):
-    match = re.fullmatch(r"(\d+(?:\.\d+)?)\s*--\s*(\d+(?:\.\d+)?)", text.replace(",", ""))
+    match = re.fullmatch(
+        r"(\d+(?:\.\d+)?)\s*--\s*(\d+(?:\.\d+)?)", text.replace(",", "")
+    )
     if not match:
         raise ValueError(f"Invalid price range {text!r}")
     low, high = (float(value) / divisor for value in match.groups())
@@ -43,14 +51,18 @@ def parse(path):
         for tr in table.find_all("tr"):
             if tr.find_parent("table") is not table:
                 continue
-            row = [normalize(cell.get_text(" ", strip=True)) for cell in
-                   tr.find_all(["td", "th"], recursive=False)]
+            row = [
+                normalize(cell.get_text(" ", strip=True))
+                for cell in tr.find_all(["td", "th"], recursive=False)
+            ]
             if len(row) == 1:
                 label, _, value = row[0].partition(":")
                 if label.strip() == "বাজার":
                     market = value.strip()
                 elif label.strip() == normalize("মূল্যের তারিখ"):
-                    date = datetime.strptime(value.strip(), "%d/%m/%Y").date().isoformat()
+                    date = (
+                        datetime.strptime(value.strip(), "%d/%m/%Y").date().isoformat()
+                    )
             if len(row) < 3 or row[2] not in PRODUCTS:
                 continue
             if len(row) != 7 or not date or not market:
@@ -70,19 +82,40 @@ def main():
             print(f"{path.name}: {len(rows)} target records")
             records.extend(rows)
     keys = ["date", "product_name"]
-    df = pd.DataFrame(records, columns=["date", "market", "product_name", "wholesale_min",
-                                        "wholesale_max", "retail_min", "retail_max"]).drop_duplicates()
+    df = pd.DataFrame(
+        records,
+        columns=[
+            "date",
+            "market",
+            "product_name",
+            "wholesale_min",
+            "wholesale_max",
+            "retail_min",
+            "retail_max",
+        ],
+    ).drop_duplicates()
     if df.empty or df.duplicated(keys).any():
-        raise ValueError("No records or conflicting market/price observations for a product-date")
+        raise ValueError(
+            "No records or conflicting market/price observations for a product-date"
+        )
     for market_type in ["retail", "wholesale"]:
-        df[f"{market_type}_mid"] = (df[f"{market_type}_min"] + df[f"{market_type}_max"]) / 2
+        df[f"{market_type}_mid"] = (
+            df[f"{market_type}_min"] + df[f"{market_type}_max"]
+        ) / 2
     df["markup_bdt"] = df.retail_mid - df.wholesale_mid
     df["markup_pct"] = 100 * df.markup_bdt / df.wholesale_mid
     df = df.sort_values(keys)
     df.to_csv(FRESH / "fresh_dam_records.csv", index=False)
     demo = df.rename(columns={"retail_mid": "quoted_retail_price"})
-    demo[["product_name", "date", "wholesale_min", "wholesale_max", "quoted_retail_price"]].to_csv(
-        FRESH / "fresh_demo_batch_upload.csv", index=False)
+    demo[
+        [
+            "product_name",
+            "date",
+            "wholesale_min",
+            "wholesale_max",
+            "quoted_retail_price",
+        ]
+    ].to_csv(FRESH / "fresh_demo_batch_upload.csv", index=False)
     print(f"Saved {len(df)} rows across {df.date.nunique()} dates")
 
 
