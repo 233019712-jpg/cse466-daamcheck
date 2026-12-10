@@ -8,6 +8,10 @@ from .ml_engine import PRODUCTS, HIGH, LOW, NORMAL, ESTIMATE
 PRODUCT_CHOICES = [(name, name) for name in PRODUCTS]
 
 
+class BatchUploadForm(forms.Form):
+    csv_file = forms.FileField(label="CSV file", widget=forms.FileInput(attrs={"class": "form-control", "accept": ".csv"}))
+
+
 class SinglePredictionForm(forms.Form):
     product_name = forms.ChoiceField(choices=PRODUCT_CHOICES)
     target_date = forms.DateField(

@@ -1,21 +1,87 @@
+import csv
+from io import StringIO
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.paginator import Paginator
 from django.db.models import Q
-from django.http import Http404
+from django.http import Http404, HttpResponse, StreamingHttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.views.decorators.http import require_GET
 from django.views.generic import TemplateView
 
 from analysis.models import DailyPriceRecord
-from .forms import HistoryFilterForm, SinglePredictionForm
+from .batch_service import process_batch_csv
+from .forms import BatchUploadForm, HistoryFilterForm, SinglePredictionForm
 from .ml_engine import predict_single
 from .models import RetailPrediction
 
 
 class PredictionPage(LoginRequiredMixin, TemplateView):
     template_name = "placeholder.html"
+
+
+@login_required
+def batch_predict_view(request):
+    form = BatchUploadForm(request.POST, request.FILES) if request.method == "POST" else BatchUploadForm()
+    result = None
+    if request.method == "POST":
+        request.session.pop("last_batch_uuid", None)
+        request.session.pop("last_batch_ids", None)
+    if request.method == "POST" and form.is_valid():
+        try:
+            result = process_batch_csv(form.cleaned_data["csv_file"], request.user)
+        except ValueError as exc:
+            form.add_error("csv_file", str(exc))
+        else:
+            if result["saved_ids"]:
+                request.session["last_batch_uuid"] = result["batch_uuid"]
+    return render(request, "predictor/batch_predict.html", {"form": form, "result": result})
+
+
+@login_required
+@require_GET
+def batch_download_view(request):
+    fields = ["target_date", "product_name", "wholesale_min", "wholesale_max", "wholesale_mid",
+              "quoted_retail_price", "predicted_retail_price", "expected_band_low", "expected_band_high",
+              "verdict", "model_version", "explanation"]
+    batch_uuid = request.session.get("last_batch_uuid")
+    records = RetailPrediction.objects.none()
+    if batch_uuid:
+        records = RetailPrediction.objects.filter(
+            batch_id=batch_uuid, user=request.user, is_batch=True
+        ).order_by("target_date", "product_name", "pk")
+
+    def stream():
+        yield "\ufeff"
+        buffer = StringIO()
+        writer = csv.writer(buffer)
+        writer.writerow(fields)
+        yield buffer.getvalue()
+        for row in records.values_list(*fields).iterator():
+            buffer.seek(0)
+            buffer.truncate()
+            writer.writerow(row)
+            yield buffer.getvalue()
+
+    return StreamingHttpResponse(stream(), content_type="text/csv; charset=utf-8", headers={
+        "Content-Disposition": 'attachment; filename="daamcheck_batch_results.csv"'})
+
+
+@login_required
+@require_GET
+def batch_sample_csv_view(request):
+    sample = """product_name,date,wholesale_min,wholesale_max,quoted_retail_price
+Chickpea,2026-09-10,98,98,115
+Cucumber,2026-09-10,50,50,50
+Garlic Local,2026-09-10,75,75,100
+Green Chilli,2026-09-10,110,110,120
+Sweet Pumpkin,2026-09-10,42,42,50
+"""
+    return HttpResponse("\ufeff" + sample, content_type="text/csv; charset=utf-8", headers={
+        "Content-Disposition": 'attachment; filename="daamcheck_sample.csv"'})
 
 
 @login_required

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Batch predictions</h1>
+<section class="card card-body mb-4">
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}
+    {{ form.csv_file.label_tag }}{{ form.csv_file }}{{ form.csv_file.errors }}
+    <p class="form-text">Up to 2 MB and 2,000 rows. Include product_name, date (YYYY-MM-DD), wholesale_min and wholesale_max.
+    Add quoted_retail_price to compare estimates with observed quotes. Enter all prices in BDT/kg.</p>
+    <button class="btn btn-primary">Run predictions</button>
+    <a class="btn btn-outline-primary" href="{% url 'predictor:batch_sample_csv' %}">Download Sample CSV Template</a>
+  </form>
+</section>
+{% if result %}
+<h2>Batch results</h2>
+<div class="row g-2 mb-3">
+  <div class="col-sm"><div class="card card-body">Total uploaded <strong>{{ result.summary_stats.total }}</strong></div></div>
+  <div class="col-sm"><div class="card card-body">Saved predictions <strong>{{ result.summary_stats.saved }}</strong></div></div>
+  <div class="col-sm"><div class="card card-body">Skipped invalid rows <strong>{{ result.summary_stats.skipped }}</strong></div></div>
+</div>
+{% with metrics=result.batch_eval %}{% if metrics %}
+<div class="card card-body mb-3">
+  <h3 class="h5">Accuracy on {{ metrics.evaluated_count }} quoted row{{ metrics.evaluated_count|pluralize }}</h3>
+  <p class="mb-0">MAE {{ metrics.mae|floatformat:2 }} BDT/kg · RMSE {{ metrics.rmse|floatformat:2 }} BDT/kg · Band coverage {{ metrics.band_coverage_pct|floatformat:1 }}%</p>
+</div>
+{% endif %}{% endwith %}
+{% if result.errors %}
+<details open class="mb-3"><summary>Row validation errors</summary>
+  <table class="table"><thead><tr><th>CSV row</th><th>Reason</th></tr></thead>
+  <tbody>{% for error in result.errors %}<tr><td>Row {{ error.row }}</td><td>{{ error.reason }}</td></tr>{% endfor %}</tbody></table>
+</details>
+{% endif %}
+{% if result.saved_ids %}
+<a class="btn btn-success mb-3" href="{% url 'predictor:batch_download' %}">Download Audit Results CSV</a>
+<div class="table-responsive"><table class="table">
+  <caption>First {{ result.predictions|slice:":25"|length }} saved predictions. Prices in BDT/kg.</caption>
+  <thead><tr><th>Date</th><th>Commodity</th><th>Quote</th><th>Estimate</th><th>Expected band</th><th>Verdict</th></tr></thead>
+  <tbody>{% for prediction in result.predictions|slice:":25" %}
+  <tr><td>{{ prediction.target_date|date:"Y-m-d" }}</td><td>{{ prediction.product_name }}</td>
+  <td>{{ prediction.quoted_retail_price|default_if_none:"—" }}</td><td>{{ prediction.predicted_retail_price }}</td>
+  <td>{{ prediction.expected_band_low }}–{{ prediction.expected_band_high }}</td><td>{% include "predictor/badge.html" %}{% for warning in prediction.warnings %}<div class="small mt-1">{{ warning }}</div>{% endfor %}</td></tr>
+  {% endfor %}</tbody></table></div>
+{% endif %}{% endif %}
+{% endblock %}

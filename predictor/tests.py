@@ -1,6 +1,9 @@
 from unittest.mock import patch
+import csv
+from io import StringIO
 
 from django.contrib.auth import get_user_model
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
 from django.urls import reverse
 
@@ -82,3 +85,89 @@ class PredictionTests(TestCase):
             self.assertIsNone(result["quoted_retail_price"])
             self.assertIsInstance(result["wholesale_min"], float)
             self.assertEqual(len(result["warnings"]), 3)
+
+
+class BatchPredictionTests(TestCase):
+    header = "product_name,date,wholesale_min,wholesale_max,quoted_retail_price"
+    valid = ["Green Chili,2026-09-10,110,110,120", "Cucumber,2026-09-10,50,50,NaN"]
+
+    def setUp(self):
+        self.user = get_user_model().objects.create_user("batch-buyer")
+        self.client.force_login(self.user)
+
+    def upload(self, lines):
+        file = SimpleUploadedFile("prices.csv", "\n".join(lines).encode("utf-8-sig"))
+        return self.client.post(reverse("predictor:batch_predict"), {"csv_file": file})
+
+    def download(self):
+        response = self.client.get(reverse("predictor:batch_download"))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response["Content-Type"], "text/csv; charset=utf-8")
+        payload = b"".join(response.streaming_content)
+        self.assertTrue(payload.startswith(b"\xef\xbb\xbf"))
+        return list(csv.DictReader(StringIO(payload.decode("utf-8-sig"))))
+
+    def test_valid_upload_metrics_and_download(self):
+        response = self.upload([self.header, *self.valid])
+        self.assertContains(response, "Download Audit Results CSV")
+        records = RetailPrediction.objects.filter(user=self.user, is_batch=True)
+        self.assertEqual(records.count(), 2)
+        quoted = records.get(product_name="Green Chilli")
+        self.assertIsNone(records.get(product_name="Cucumber").quoted_retail_price)
+        metrics = response.context["result"]["batch_eval"]
+        self.assertEqual(metrics["evaluated_count"], 1)
+        self.assertAlmostEqual(metrics["mae"], abs(quoted.predicted_retail_price - 120))
+        self.assertAlmostEqual(metrics["rmse"], metrics["mae"])
+        self.assertEqual(metrics["band_coverage_pct"], 100 * (quoted.expected_band_low <= 120 <= quoted.expected_band_high))
+        self.assertEqual([r["product_name"] for r in self.download()], ["Cucumber", "Green Chilli"])
+
+    def test_mixed_upload(self):
+        response = self.upload([self.header, *self.valid, "Chickpea,2026-09-10,150,100,", "Mango,2026-09-10,50,60,"])
+        self.assertContains(response, "Row 4")
+        self.assertContains(response, "Row 5")
+        self.assertContains(response, "Mango")
+        self.assertEqual(response.context["result"]["summary_stats"], {"total": 4, "saved": 2, "skipped": 2})
+        self.assertEqual(RetailPrediction.objects.count(), 2)
+
+    def test_missing_header(self):
+        response = self.upload(["product_name,wholesale_max", "Chickpea,110"])
+        self.assertContains(response, "Missing required columns: date, wholesale_min")
+        self.assertFalse(RetailPrediction.objects.exists())
+
+    def test_download_rechecks_ownership(self):
+        self.upload([self.header, *self.valid])
+        batch_uuid = self.client.session["last_batch_uuid"]
+        self.client.force_login(get_user_model().objects.create_user("different-buyer"))
+        session = self.client.session
+        session["last_batch_uuid"] = batch_uuid
+        session.save()
+        self.assertEqual(self.download(), [])
+
+    def test_sample_and_limits(self):
+        with patch("pathlib.Path.open", side_effect=AssertionError("Unexpected disk read")):
+            response = self.client.get(reverse("predictor:batch_sample_csv"))
+        self.assertTrue(response.content.startswith(b"\xef\xbb\xbf"))
+        lines = response.content.decode("utf-8-sig").splitlines()
+        self.assertEqual(lines[0], self.header)
+        self.assertEqual(len(lines), 6)
+        response = self.upload([self.header] + self.valid * 1000 + self.valid[:1])
+        self.assertContains(response, "at most 2000")
+        self.assertFalse(RetailPrediction.objects.exists())
+
+    def test_strict_dates_and_casefolded_names(self):
+        response = self.upload([self.header.upper(), "", "green chili,05/06/2026,100,100,",
+                                " green CHILI ,2026-06-05,100,100,"])
+        self.assertContains(response, "Row 3")
+        self.assertContains(response, "Date must be in YYYY-MM-DD format")
+        self.assertContains(response, "Point quote entered")
+        self.assertEqual(RetailPrediction.objects.get().product_name, "Green Chilli")
+
+    def test_latest_batch_and_failed_reupload(self):
+        self.upload([self.header, *self.valid])
+        first = self.client.session["last_batch_uuid"]
+        self.upload([self.header, self.valid[1]])
+        self.assertNotEqual(first, self.client.session["last_batch_uuid"])
+        self.assertEqual([r["product_name"] for r in self.download()], ["Cucumber"])
+        self.upload(["wrong,columns"])
+        self.assertNotIn("last_batch_uuid", self.client.session)
+        self.assertEqual(self.download(), [])

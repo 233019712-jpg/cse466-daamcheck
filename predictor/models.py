@@ -17,6 +17,7 @@ class RetailPrediction(models.Model):
     verdict = models.CharField(max_length=50)
     explanation = models.TextField(blank=True)
     model_version = models.CharField(max_length=40, default="v1.0")
+    batch_id = models.UUIDField(null=True, blank=True, db_index=True)
     is_batch = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
