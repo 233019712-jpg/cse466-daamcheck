@@ -19,7 +19,7 @@ class PredictionTests(TestCase):
         cls.data = dict(product_name="Chickpea", target_date="2026-09-10", wholesale_min=98, wholesale_max=98)
 
     def test_anonymous_redirect(self):
-        for path in ("/predict/", "/predict/history/", "/predict/batch/", "/predict/model-card/"):
+        for path in ("/predict/", "/predict/history/", "/predict/batch/"):
             self.assertRedirects(self.client.get(path), reverse("accounts:login") + "?next=" + path)
 
     def test_inverted_bounds(self):
@@ -171,3 +171,32 @@ class BatchPredictionTests(TestCase):
         self.upload(["wrong,columns"])
         self.assertNotIn("last_batch_uuid", self.client.session)
         self.assertEqual(self.download(), [])
+
+
+class ModelCardTests(TestCase):
+    def test_public_model_card(self):
+        from .metadata import read_metadata
+        m = read_metadata()
+        score = m["all_model_test_metrics"][m["winning_model_name"]]["MAE"]
+        response = self.client.get("/predict/model-card/")
+        self.assertContains(response, f"{score:.2f}")
+        self.assertContains(response, m["winning_model_name"])
+        self.assertContains(response, "fresh_vs_test_comparison.png")
+
+    def test_model_card_missing_optional_metadata(self):
+        with patch("predictor.views.read_metadata", return_value={}):
+            response = self.client.get(reverse("predictor:model_card"))
+        self.assertContains(response, "N/A")
+
+    def test_card_uses_archived_train_only_results(self):
+        from .metadata import read_metadata
+        meta = read_metadata()
+        winner = meta["winning_model_name"]
+        response = self.client.get(reverse("predictor:model_card"))
+        rows = {name:(old, fresh) for name, old, fresh in response.context["comparison"]}
+        self.assertEqual(rows["Overall"][0], meta["all_model_test_metrics"][winner])
+        for product, metrics in meta["per_commodity_test_metrics"].items():
+            self.assertEqual(rows[product][0], metrics)
+        self.assertContains(response, "6.711")
+        self.assertContains(response, "Fresh MAPE (%)")
+        self.assertContains(response, "n = 13 dates, 65 rows")

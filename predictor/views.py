@@ -3,24 +3,42 @@ from io import StringIO
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.paginator import Paginator
 from django.db.models import Q
 from django.http import Http404, HttpResponse, StreamingHttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_GET
-from django.views.generic import TemplateView
 
 from analysis.models import DailyPriceRecord
 from .batch_service import process_batch_csv
 from .forms import BatchUploadForm, HistoryFilterForm, SinglePredictionForm
+from .metadata import read_metadata
 from .ml_engine import predict_single
 from .models import RetailPrediction
 
 
-class PredictionPage(LoginRequiredMixin, TemplateView):
-    template_name = "placeholder.html"
+@require_GET
+def model_card_view(request):
+    metadata = read_metadata()
+    winner = metadata.get("winning_model_name")
+    fresh = metadata.get("fresh_data_evaluation", {})
+    overall = metadata.get("all_model_test_metrics", {}).get(winner, {})
+    historical = {"Overall": overall, **metadata.get("per_commodity_test_metrics", {})}
+    observed = {row.get("commodity"): row for row in fresh.get("metrics", [])
+                if row.get("model") == winner and row.get("commodity")}
+    comparison = [(name, historical.get(name, {}), observed.get(name, {}))
+                  for name in dict.fromkeys([*historical, *observed])]
+    interval = fresh.get("production_date_bootstrap", {}).get("Model MAE", {})
+    coverage = fresh.get("fresh_band_widths_and_coverage", {}).get("Overall", {})
+    seasonal = fresh.get("season_matched_train_only", {})
+    return render(request, "predictor/model_card.html", {
+        "m": metadata, "fresh": fresh, "cv": metadata.get("train_oof_metrics", {}).get(winner, {}),
+        "overall": overall, "comparison": comparison, "lower": interval.get("Lower 95%"), "upper": interval.get("Upper 95%"),
+        "seasonal": seasonal.get("Sep-Dec 2024", {}), "seasonal_fresh": seasonal.get("Sep-Dec 2026", {}),
+        "ablation": fresh.get("test_point_quote_ablation", {}).get("Collapsed minus original", {}),
+        "abs_cover": coverage.get("Abs coverage %"), "rel_cover": coverage.get("Rel coverage %"),
+    })
 
 
 @login_required
