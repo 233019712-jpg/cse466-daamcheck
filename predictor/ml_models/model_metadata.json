@@ -829,5 +829,291 @@
     "Garlic Local": 12.045454545454545,
     "Green Chilli": 11.666666666666666,
     "Sweet Pumpkin": 25.454545454545453
+  },
+  "fresh_data_evaluation": {
+    "date_range": [
+      "2026-09-10",
+      "2026-12-08"
+    ],
+    "rows": 65,
+    "dates": 13,
+    "markets": [
+      "কাওরান বাজার"
+    ],
+    "model": "Gradient boosting",
+    "coverage_method": "Saved model OOF widths for both forecasts; relative width multiplies prediction.",
+    "metrics": [
+      {
+        "commodity": "Overall",
+        "model": "Gradient boosting",
+        "rows": 65,
+        "MAE": 8.634444265858894,
+        "Median AE": 8.613674819589903,
+        "RMSE": 10.408815520391553,
+        "MAPE": 11.902332891517565,
+        "R2": 0.8789310685525984,
+        "Mean signed error": 1.3411810727626152,
+        "Abs coverage %": 58.46153846153847,
+        "Rel coverage %": 64.61538461538461
+      },
+      {
+        "commodity": "Overall",
+        "model": "Train median markup",
+        "rows": 65,
+        "MAE": 9.620167681780584,
+        "Median AE": 8.333333333333329,
+        "RMSE": 12.04815054699351,
+        "MAPE": 11.954439169140558,
+        "R2": 0.8377925273269986,
+        "Mean signed error": 4.812498684111585,
+        "Abs coverage %": 66.15384615384615,
+        "Rel coverage %": 69.23076923076923
+      },
+      {
+        "commodity": "Chickpea",
+        "model": "Gradient boosting",
+        "rows": 13,
+        "MAE": 10.099758643292612,
+        "Median AE": 10.666358386126817,
+        "RMSE": 10.49034270526714,
+        "MAPE": 9.249330327172395,
+        "R2": -6.402185879601117,
+        "Mean signed error": 10.099758643292612,
+        "Abs coverage %": 7.6923076923076925,
+        "Rel coverage %": 7.6923076923076925
+      },
+      {
+        "commodity": "Chickpea",
+        "model": "Train median markup",
+        "rows": 13,
+        "MAE": 16.450372208436725,
+        "Median AE": 16.209677419354847,
+        "RMSE": 17.05442047752962,
+        "MAPE": 14.984380431785763,
+        "R2": -18.563860924306667,
+        "Mean signed error": 16.450372208436725,
+        "Abs coverage %": 7.6923076923076925,
+        "Rel coverage %": 7.6923076923076925
+      },
+      {
+        "commodity": "Cucumber",
+        "model": "Gradient boosting",
+        "rows": 13,
+        "MAE": 9.143942012082412,
+        "Median AE": 6.83749374660934,
+        "RMSE": 12.25533450871436,
+        "MAPE": 16.770303460499537,
+        "R2": -0.6535931493525713,
+        "Mean signed error": 7.947581454461248,
+        "Abs coverage %": 76.92307692307693,
+        "Rel coverage %": 84.61538461538461
+      },
+      {
+        "commodity": "Cucumber",
+        "model": "Train median markup",
+        "rows": 13,
+        "MAE": 10.72727272727272,
+        "Median AE": 8.999999999999986,
+        "RMSE": 13.435584825598346,
+        "MAPE": 19.499318862955214,
+        "R2": -0.9874283253021756,
+        "Mean signed error": 10.72727272727272,
+        "Abs coverage %": 53.84615384615385,
+        "Rel coverage %": 76.92307692307693
+      },
+      {
+        "commodity": "Garlic Local",
+        "model": "Gradient boosting",
+        "rows": 13,
+        "MAE": 6.650104210092085,
+        "Median AE": 4.4065221018554865,
+        "RMSE": 7.145993471440755,
+        "MAPE": 6.577017933617781,
+        "R2": 0.20092383006808434,
+        "Mean signed error": -4.875019522831861,
+        "Abs coverage %": 100.0,
+        "Rel coverage %": 100.0
+      },
+      {
+        "commodity": "Garlic Local",
+        "model": "Train median markup",
+        "rows": 13,
+        "MAE": 7.452797202797205,
+        "Median AE": 4.76136363636364,
+        "RMSE": 8.423412016139467,
+        "MAPE": 7.274273803119959,
+        "R2": -0.11029666934496563,
+        "Mean signed error": -5.776223776223784,
+        "Abs coverage %": 100.0,
+        "Rel coverage %": 92.3076923076923
+      },
+      {
+        "commodity": "Green Chilli",
+        "model": "Gradient boosting",
+        "rows": 13,
+        "MAE": 10.497935850547133,
+        "Median AE": 8.321698618530917,
+        "RMSE": 13.383266351717333,
+        "MAPE": 11.604059012466559,
+        "R2": 0.7002980467056378,
+        "Mean signed error": 0.31406540217130896,
+        "Abs coverage %": 76.92307692307693,
+        "Rel coverage %": 76.92307692307693
+      },
+      {
+        "commodity": "Green Chilli",
+        "model": "Train median markup",
+        "rows": 13,
+        "MAE": 10.756410256410257,
+        "Median AE": 8.333333333333329,
+        "RMSE": 13.171209862073008,
+        "MAPE": 11.785071919310232,
+        "R2": 0.709720297029703,
+        "Mean signed error": 0.47435897435897745,
+        "Abs coverage %": 69.23076923076923,
+        "Rel coverage %": 69.23076923076923
+      },
+      {
+        "commodity": "Sweet Pumpkin",
+        "model": "Gradient boosting",
+        "rows": 13,
+        "MAE": 6.780480613280229,
+        "Median AE": 6.113674819589903,
+        "RMSE": 7.1623772421173415,
+        "MAPE": 15.310953723831558,
+        "R2": -1.5976450849946575,
+        "Mean signed error": -6.780480613280229,
+        "Abs coverage %": 30.76923076923077,
+        "Rel coverage %": 53.84615384615385
+      },
+      {
+        "commodity": "Sweet Pumpkin",
+        "model": "Train median markup",
+        "rows": 13,
+        "MAE": 2.7139860139860095,
+        "Median AE": 2.663636363636357,
+        "RMSE": 3.1601932473280323,
+        "MAPE": 6.2291508285316235,
+        "R2": 0.494300281672704,
+        "Mean signed error": 2.186713286713281,
+        "Abs coverage %": 100.0,
+        "Rel coverage %": 100.0
+      }
+    ],
+    "test_point_quote_ablation": {
+      "Original": {
+        "MAE": 6.71093335971664,
+        "RMSE": 9.07467758092891,
+        "MAPE": 9.597050366349546
+      },
+      "Collapsed": {
+        "MAE": 7.194170982983112,
+        "RMSE": 9.957429715064876,
+        "MAPE": 10.301580826169376
+      },
+      "Collapsed minus original": {
+        "MAE": 0.4832376232664721,
+        "RMSE": 0.8827521341359663,
+        "MAPE": 0.7045304598198303
+      }
+    },
+    "fresh_refit_comparison": {
+      "Train-only": {
+        "MAE": 8.816194880195864,
+        "RMSE": 10.745141883079928,
+        "MAPE": 11.65562853452267
+      },
+      "Full refit": {
+        "MAE": 8.634444265858894,
+        "RMSE": 10.408815520391553,
+        "MAPE": 11.902332891517565
+      }
+    },
+    "season_matched_train_only": {
+      "Sep-Dec 2024": {
+        "dates": 122.0,
+        "rows": 610.0,
+        "MAE": 6.458787165462159,
+        "RMSE": 8.155312528003796,
+        "MAPE": 8.501892990520963,
+        "Baseline MAE": 9.357539873884269
+      },
+      "Sep-Dec 2026": {
+        "dates": 13.0,
+        "rows": 65.0,
+        "MAE": 8.816194880195864,
+        "RMSE": 10.745141883079928,
+        "MAPE": 11.65562853452267,
+        "Baseline MAE": 9.620167681780584
+      }
+    },
+    "production_date_bootstrap": {
+      "Model MAE": {
+        "Estimate": 8.634444265858892,
+        "Lower 95%": 7.703336609627156,
+        "Upper 95%": 9.544311664794048
+      },
+      "Model MAPE": {
+        "Estimate": 11.902332891517565,
+        "Lower 95%": 10.302660196853894,
+        "Upper 95%": 13.545094553656217
+      },
+      "Baseline MAE": {
+        "Estimate": 9.620167681780583,
+        "Lower 95%": 8.732720721482819,
+        "Upper 95%": 10.479607564478531
+      }
+    },
+    "bootstrap_design": {
+      "unit": "date",
+      "clusters": 13,
+      "iterations": 1000,
+      "seed": 466,
+      "method": "percentile"
+    },
+    "fresh_band_widths_and_coverage": {
+      "Chickpea": {
+        "Mean absolute half-width (BDT/kg)": 5.237491997732079,
+        "Mean relative half-width (%)": 6.185927304576034,
+        "Abs coverage %": 7.6923076923076925,
+        "Rel coverage %": 7.6923076923076925
+      },
+      "Cucumber": {
+        "Mean absolute half-width (BDT/kg)": 10.764240882892752,
+        "Mean relative half-width (%)": 26.587352714810415,
+        "Abs coverage %": 76.92307692307692,
+        "Rel coverage %": 84.61538461538461
+      },
+      "Garlic Local": {
+        "Mean absolute half-width (BDT/kg)": 18.418198508152337,
+        "Mean relative half-width (%)": 14.89023147839865,
+        "Abs coverage %": 100.0,
+        "Rel coverage %": 100.0
+      },
+      "Green Chilli": {
+        "Mean absolute half-width (BDT/kg)": 14.294848345914431,
+        "Mean relative half-width (%)": 14.064181961800626,
+        "Abs coverage %": 76.92307692307692,
+        "Rel coverage %": 76.92307692307692
+      },
+      "Sweet Pumpkin": {
+        "Mean absolute half-width (BDT/kg)": 5.289526932604261,
+        "Mean relative half-width (%)": 19.04990224454684,
+        "Abs coverage %": 30.76923076923077,
+        "Rel coverage %": 53.84615384615385
+      },
+      "Overall": {
+        "Mean absolute half-width (BDT/kg)": 10.800861333459173,
+        "Mean relative half-width (%)": 16.15551914082651,
+        "Abs coverage %": 58.46153846153846,
+        "Rel coverage %": 64.61538461538461
+      }
+    },
+    "model_card_notes": [
+      "Chickpea fresh wholesale range 98.0–112.0 BDT/kg; 1339 / 13 = 103.00 BDT/kg.",
+      "Garlic Local records in these reports map exclusively to রসুন (দেশীয়) -বড় (large domestic garlic); imported garlic is excluded.",
+      "Phase 3 train-OOF-CV-selected Gradient Boosting: 4.4058 OOF MAE; reproduced chronological test MAE 6.711 BDT/kg.",
+      "Single market (Karwan Bazar), 13 sampled Sep–Dec dates, point wholesale quotes (min == max), and commodity-specific markup/regime shifts limit generalization. The seasonal comparison controls calendar months only. Bootstrap intervals omit market-selection uncertainty and may understate uncertainty if dates are dependent."
+    ]
   }
 }

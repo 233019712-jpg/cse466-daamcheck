@@ -1,0 +1,84 @@
+65 records, 13 dates from 2026-09-10 to 2026-12-08, markets: কাওরান বাজার. Zero dates overlap the historical range.
+
+Archived model metrics use the train-only fit. Fresh predictions use the saved full-data refit; both evaluations use the original OOF widths.
+
+Test and fresh metrics (BDT/kg except MAPE, coverage and R2)
+                                                rows                          MAE                     Median AE                          RMSE                          MAPE                            R2             Mean signed error                Abs coverage %                 Rel coverage %            
+period                            Chronological test Fresh DAM Chronological test  Fresh DAM Chronological test  Fresh DAM Chronological test  Fresh DAM Chronological test  Fresh DAM Chronological test  Fresh DAM Chronological test  Fresh DAM Chronological test   Fresh DAM Chronological test   Fresh DAM
+commodity     model                                                                                                                                                                                                                                                                                             
+Chickpea      Gradient boosting                  339        13           3.887761  10.099759           3.662626  10.666358           4.573832  10.490343           3.279745   9.249330           0.805042  -6.402186          -1.965857  10.099759          76.696165    7.692308          86.430678    7.692308
+              Train median markup                339        13           7.691184  16.450372           8.725806  16.209677           8.636743  17.054420           6.249795  14.984380           0.304846 -18.563861           7.441303  16.450372          38.643068    7.692308          47.197640    7.692308
+Cucumber      Gradient boosting                  339        13          10.524566   9.143942           9.014525   6.837494          12.077382  12.255335          18.202497  16.770303          -0.191443  -0.653593          -9.464199   7.947581          58.407080   76.923077          61.651917   84.615385
+              Train median markup                339        13          11.242237  10.727273           9.854545   9.000000          12.544053  13.435585          19.616571  19.499319          -0.285297  -0.987428          -9.295173  10.727273          51.917404   53.846154          62.241888   76.923077
+Garlic Local  Gradient boosting                  339        13           9.028057   6.650104           6.192905   4.406522          12.125224   7.145993           4.957343   6.577018           0.930765   0.200924          -5.881444  -4.875020          84.365782  100.000000          97.935103  100.000000
+              Train median markup                339        13           8.461087   7.452797           6.443182   4.761364          12.512979   8.423412           4.667119   7.274274           0.926266  -0.110297          -0.058652  -5.776224          90.265487  100.000000          95.280236   92.307692
+Green Chilli  Gradient boosting                  339        13           6.970954  10.497936           6.558064   8.321699           9.298003  13.383266           8.634164  11.604059           0.974573   0.700298           0.781311   0.314065          90.560472   76.923077          73.746313   76.923077
+              Train median markup                339        13          10.038390  10.756410           5.950000   8.333333          13.598196  13.171210           9.996610  11.785072           0.945615   0.709720           5.979068   0.474359          73.746313   69.230769          85.840708   69.230769
+Overall       Gradient boosting                 1695        65           6.710933   8.634444           4.729756   8.613675           9.074678  10.408816           9.597050  11.902333           0.979375   0.878931          -2.677372   1.341181          80.530973   58.461538          83.952802   64.615385
+              Train median markup               1695        65           8.369320   9.620168           7.027273   8.333333          10.958020  12.048151          11.211564  11.954439           0.969926   0.837793           1.696050   4.812499          63.775811   66.153846          77.168142   69.230769
+Sweet Pumpkin Gradient boosting                  339        13           3.143328   6.780481           2.733118   6.113675           3.389964   7.162377          12.911503  15.310954           0.885852  -1.597645           3.143328  -6.780481          92.625369   30.769231         100.000000   53.846154
+              Train median markup                339        13           4.413703   2.713986           3.218182   2.663636           5.192189   3.160193          15.527725   6.229151           0.732220   0.494300           4.413703   2.186713          64.306785  100.000000          95.280236  100.000000
+
+Commodity price and markup profiles
+              Chronological test                                                   Fresh DAM                                             
+                  wholesale_mean retail_mean markup_mean_pct point_quotes_pct wholesale_mean retail_mean markup_mean_pct point_quotes_pct
+product_name                                                                                                                             
+Chickpea              103.791888  119.787463       15.706465         0.000000     103.000000  109.807692        6.735601            100.0
+Cucumber               38.572271   57.685841       54.050219         0.000000      54.230769   57.307692        6.825397            100.0
+Garlic Local          161.173466  180.646195       12.529084         0.000000      86.153846  102.307692       19.563600            100.0
+Green Chilli           87.757375   92.016667       10.638744         2.654867      93.076923  103.461538       14.386255            100.0
+Sweet Pumpkin          24.252212   26.011799        8.788712         0.000000      36.846154   44.038462       19.658120            100.0
+
+All supplied observations are Karwan Bazar reports. 65 of 65 wholesale quotes are point prices. The historical CSV has no market identifier for a matched-market comparison.
+
+Chickpea: mean wholesale shifted -0.79 BDT/kg and mean markup shifted -8.97 pp. Model MAE moved from 3.89 to 10.10 BDT/kg.
+
+Cucumber: mean wholesale shifted +15.66 BDT/kg and mean markup shifted -47.22 pp. Model MAE moved from 10.52 to 9.14 BDT/kg.
+
+Garlic Local: mean wholesale shifted -75.02 BDT/kg and mean markup shifted +7.03 pp. Model MAE moved from 9.03 to 6.65 BDT/kg.
+
+Green Chilli: mean wholesale shifted +5.32 BDT/kg and mean markup shifted +3.75 pp. Model MAE moved from 6.97 to 10.50 BDT/kg.
+
+Sweet Pumpkin: mean wholesale shifted +12.59 BDT/kg and mean markup shifted +10.87 pp. Model MAE moved from 3.14 to 6.78 BDT/kg.
+
+Market coverage, season, year, reporting conventions and model refit differ together. Thirteen sampled dates cannot isolate their individual effects or establish year-round accuracy.
+
+Historical test point-quote ablation (MAPE change in percentage points)
+                               MAE      RMSE       MAPE
+Original                  6.710933  9.074678   9.597050
+Collapsed                 7.194171  9.957430  10.301581
+Collapsed minus original  0.483238  0.882752   0.704530
+
+Same fresh records, two fit periods
+                 MAE       RMSE       MAPE
+Train-only  8.816195  10.745142  11.655629
+Full refit  8.634444  10.408816  11.902333
+
+Seasonal comparison with fixed train-only fit
+              dates   rows       MAE       RMSE       MAPE  Baseline MAE
+Sep-Dec 2024  122.0  610.0  6.458787   8.155313   8.501893      9.357540
+Sep-Dec 2026   13.0   65.0  8.816195  10.745142  11.655629      9.620168
+
+Fresh 95% percentile intervals, 1,000 whole-date resamples, seed 466
+               Estimate  Lower 95%  Upper 95%
+Model MAE      8.634444   7.703337   9.544312
+Model MAPE    11.902333  10.302660  13.545095
+Baseline MAE   9.620168   8.732721  10.479608
+
+Production OOF-based half-widths and fresh coverage
+               Mean absolute half-width (BDT/kg)  Mean relative half-width (%)  Abs coverage %  Rel coverage %
+product_name                                                                                                  
+Chickpea                                5.237492                      6.185927        7.692308        7.692308
+Cucumber                               10.764241                     26.587353       76.923077       84.615385
+Garlic Local                           18.418199                     14.890231      100.000000      100.000000
+Green Chilli                           14.294848                     14.064182       76.923077       76.923077
+Sweet Pumpkin                           5.289527                     19.049902       30.769231       53.846154
+Overall                                10.800861                     16.155519       58.461538       64.615385
+
+Chickpea fresh wholesale range 98.0–112.0 BDT/kg; 1339 / 13 = 103.00 BDT/kg.
+
+Garlic Local records in these reports map exclusively to রসুন (দেশীয়) -বড় (large domestic garlic); imported garlic is excluded.
+
+Phase 3 train-OOF-CV-selected Gradient Boosting: 4.4058 OOF MAE; reproduced chronological test MAE 6.711 BDT/kg.
+
+Single market (Karwan Bazar), 13 sampled Sep–Dec dates, point wholesale quotes (min == max), and commodity-specific markup/regime shifts limit generalization. The seasonal comparison controls calendar months only. Bootstrap intervals omit market-selection uncertainty and may understate uncertainty if dates are dependent.
