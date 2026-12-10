@@ -1,8 +1,13 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% block title %}DaamCheck · Market dashboard{% endblock %}
 {% block content %}
-<h1>Market price records</h1>
-<dl class="row mt-4">
-  <dt class="col-sm-4">Historical records</dt><dd class="col-sm-8">{{ historical_count }}</dd>
-  <dt class="col-sm-4">Fresh DAM records</dt><dd class="col-sm-8">{{ fresh_count }}</dd>
-</dl>
-{% endblock %}
+<header class="market-hero"><h1>What does a fair retail price look like?</h1><p>Compare a wholesale quote with observed retail prices across five Bangladeshi staples.</p><a class="btn btn-light" href="{% url 'predictor:predict' %}">Check a price</a></header>
+<div class="row g-3 my-3"><div class="col-6 col-lg-3"><div class="market-tile"><strong>{{ historical_count }}</strong>Historical observations</div></div>
+<div class="col-6 col-lg-3"><div class="market-tile"><strong>{{ fresh_count }}</strong>Fresh DAM observations</div></div>
+<div class="col-6 col-lg-3"><div class="market-tile"><strong>{{ commodities }}</strong>Commodities</div></div>
+<div class="col-6 col-lg-3"><div class="market-tile"><strong>{{ mae|floatformat:2 }}</strong>Chronological Test MAE (2024–25) · BDT/kg</div></div></div>
+<p>Selection used train-only rolling CV ({{ cv_mae|floatformat:2|default:"N/A" }} BDT/kg out-of-fold MAE).</p>
+<p><strong>Fresh 2026 MAE: {{ fresh_mae|floatformat:2|default:"N/A" }} BDT/kg</strong> · 95% date-cluster interval {{ lower|floatformat:2|default:"N/A" }}–{{ upper|floatformat:2|default:"N/A" }} BDT/kg (n = {{ dates|default:"N/A" }} dates).</p>
+<h2>Explore DaamCheck</h2><div class="row g-3"><div class="col-md-6"><div class="card card-body h-100"><h3 class="h5"><a href="{% url 'analysis:story' %}">Data story</a></h3><p class="mb-0">Explore daily prices and seasonal markups.</p></div></div>
+<div class="col-md-6"><div class="card card-body h-100"><h3 class="h5"><a href="{% url 'predictor:predict' %}">Single fair-price checker</a></h3><p class="mb-0">Estimate retail price from one wholesale quote.</p></div></div>
+<div class="col-md-6"><div class="card card-body h-100"><h3 class="h5"><a href="{% url 'predictor:batch_predict' %}">Batch CSV audit</a></h3><p class="mb-0">Compare a file of quotes and download the results.</p></div></div>
+<div class="col-md-6"><div class="card card-body h-100"><h3 class="h5"><a href="{% url 'predictor:model_card' %}">Model card</a></h3><p class="mb-0">Inspect the evaluation and uncertainty bands.</p></div></div></div>{% endblock %}
