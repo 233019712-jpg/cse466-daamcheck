@@ -18,6 +18,17 @@ from .ml_engine import predict_single
 from .models import RetailPrediction
 
 
+# Real Karwan Bazar records from the 10 Sep 2026 DAM report (data/fresh/fresh_dam_records.csv);
+# the quote is that day's published retail midpoint.
+SAMPLE_PRESETS = [
+    {"product": "Chickpea", "date": "2026-09-10", "wholesale": 98, "quote": 115},
+    {"product": "Cucumber", "date": "2026-09-10", "wholesale": 50, "quote": 50},
+    {"product": "Garlic Local", "date": "2026-09-10", "wholesale": 75, "quote": 100},
+    {"product": "Green Chilli", "date": "2026-09-10", "wholesale": 110, "quote": 120},
+    {"product": "Sweet Pumpkin", "date": "2026-09-10", "wholesale": 42, "quote": 50},
+]
+
+
 @require_GET
 def model_card_view(request):
     metadata = read_metadata()
@@ -126,7 +137,15 @@ def predict_view(request):
         if not saved_id.isascii() or not saved_id.isdigit() or len(saved_id) > 19:
             raise Http404
         prediction = get_object_or_404(RetailPrediction, pk=int(saved_id), user=request.user)
-    return render(request, "predictor/predict.html", {"form": form, "prediction": prediction})
+    context = {"form": form, "prediction": prediction, "presets": SAMPLE_PRESETS}
+    if prediction:
+        mid = prediction.wholesale_mid
+        context["markups"] = {
+            "estimate": 100 * (prediction.predicted_retail_price / mid - 1),
+            "quote": None if prediction.quoted_retail_price is None else 100 * (prediction.quoted_retail_price / mid - 1),
+            "typical": read_metadata().get("train_median_markup_pct", {}).get(prediction.product_name),
+        }
+    return render(request, "predictor/predict.html", context)
 
 
 @login_required

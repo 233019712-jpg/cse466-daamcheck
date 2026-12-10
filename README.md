@@ -65,14 +65,22 @@ Allow about 15 minutes for the grading walkthrough with Python 3.12 and Git avai
    python manage.py load_price_data
    ```
 
+   To add newly collected DAM reports later, parse them into the same CSV columns (`date, market, product_name, wholesale_min, wholesale_max, retail_min, retail_max`; midpoints and markups are optional) and import only that file. `--dry-run` validates without saving.
+
+   ```sh
+   python manage.py load_price_data --fresh-file data/fresh/new_reports.csv --dry-run
+   python manage.py load_price_data --fresh-file data/fresh/new_reports.csv
+   ```
+
 7. **Optionally create an administrator** with `python manage.py createsuperuser`.
 
 8. **Start the development server** with `python manage.py runserver`. Open the [home dashboard](http://127.0.0.1:8000/).
 
 ## Grading walkthrough
 
-- Explore six historical findings and two filterable Plotly charts backed by SQLite. The interactive charts load Plotly from a CDN. [Data story](http://127.0.0.1:8000/analysis/story/)
-- Register a General User to check one price, inspect its out-of-fold calibrated band, and search your personal history. Market Analysts also have access to yearly commodity summaries. For demonstration convenience, the registration form lets you choose your own role; in production, Market Analyst accounts would require administrator approval. [Registration](http://127.0.0.1:8000/accounts/register/) · [Single prediction](http://127.0.0.1:8000/predict/) · [History](http://127.0.0.1:8000/predict/history/) · [Analyst insights](http://127.0.0.1:8000/analysis/analyst-insights/)
+- Explore six historical findings, two filterable Plotly charts backed by SQLite, and practical takeaways for households, mess managers and grocers. The interactive charts load Plotly from a CDN. [Data story](http://127.0.0.1:8000/analysis/story/)
+- Register a General User to check one price, inspect its out-of-fold calibrated band, and search your personal history. Market Analysts also see an interactive yearly markup chart and can download the summary as CSV. For demonstration convenience, the registration form lets you choose your own role; in production, Market Analyst accounts would require administrator approval. [Registration](http://127.0.0.1:8000/accounts/register/) · [Single prediction](http://127.0.0.1:8000/predict/) · [History](http://127.0.0.1:8000/predict/history/) · [Analyst insights](http://127.0.0.1:8000/analysis/analyst-insights/)
+- On the prediction page, the five sample buttons fill in real Karwan Bazar records from the 10 September 2026 DAM report.
 - Upload `data/fresh/fresh_demo_batch_upload.csv` to evaluate all 65 quotes. Inspect errors and band coverage, then download the UTF-8 audit CSV. [Batch prediction](http://127.0.0.1:8000/predict/batch/)
 - Inspect model selection, holdout results and fresh-data limitations. Administrators can inspect saved records in Django admin. [Model card](http://127.0.0.1:8000/predict/model-card/) · [Admin](http://127.0.0.1:8000/admin/)
 
@@ -107,3 +115,41 @@ PROGRESS.md            Annex C weekly progress log
 requirements.txt       Full local environment
 requirements-deploy.txt Web and inference dependencies
 ```
+
+## Credits, third-party libraries, dataset and AI attribution
+
+Course rule (CSE 466 brief, page 6): code from GitHub, tutorials or AI may be used only if it is cited here and in the AI Usage Log, and understood by the responsible member.
+
+### Data
+
+- **Historical prices:** Ahmed et al., *AgriPriceBD: A Daily Market Price Dataset of Agricultural Commodities of Bangladesh*, Mendeley Data V1, [DOI 10.17632/bkmxnrn3hn.1](https://doi.org/10.17632/bkmxnrn3hn.1), licensed CC BY 4.0. We cleaned it as documented in `scripts/clean_data.py` and `scripts/cleaning_summary.txt`.
+- **Fresh 2026 prices:** daily market price reports for Karwan Bazar, Dhaka, published by the Department of Agricultural Marketing (DAM), Government of Bangladesh. The original `.xls` reports and screenshots are in `data/fresh/evidence_screenshots/`; `scripts/parse_fresh_dam.py` converts quintal prices to BDT/kg.
+
+### Libraries and front-end assets
+
+| Component | Use in DaamCheck | Licence |
+| --- | --- | --- |
+| Django 6.1 | Web framework, auth, admin, ORM | BSD-3-Clause |
+| pandas, NumPy | Data cleaning, features, inference frames | BSD-3-Clause |
+| scikit-learn, joblib | Model training, saved pipeline | BSD-3-Clause |
+| matplotlib, seaborn, SciPy | Static charts and statistical tests in the notebooks | Matplotlib licence (PSF-based), BSD-3-Clause |
+| Jupyter | Executed analysis notebooks | BSD-3-Clause |
+| python-dotenv | Loading `.env` settings | BSD-3-Clause |
+| WhiteNoise, gunicorn | Static files and serving in deployment | MIT |
+| Bootstrap 5.3.3 (jsDelivr CDN) | Layout, navbar, forms, accordion | MIT |
+| Plotly.js 2.35.2 (Plotly CDN) | Interactive Data Story and Analyst Insights charts | MIT |
+
+Implementation patterns follow the official documentation for Django (authentication views, admin customisation, streaming CSV responses, management commands), scikit-learn (`Pipeline`, `TimeSeriesSplit`, permutation importance), Bootstrap and Plotly.js.
+
+### AI assistance
+
+The team used AI assistants to learn concepts, generate and review code, debug, and draft text. **Every AI conversation is listed in the AI Usage Log (Annex A)**, with the member who ran it, the date, the purpose, a full share link and export, and what we accepted, changed or rejected. Each member has reviewed the AI-assisted code in the areas they own and can explain it.
+
+Known AI-assisted work in the repository:
+
+| Date | Tool | Member | Work | Files |
+| --- | --- | --- | --- | --- |
+| 10–11 Dec 2026 | Claude (Anthropic) | Amir Hossain Arafat | Read-only audit, then production hardening: server logging, WhiteNoise, full-range warning, error pages, admin polish, navbar, history and batch UI, tests (commit `738ff3c`) | `daamcheck_project/settings.py`, `daamcheck_project/urls.py`, `predictor/ml_engine.py`, `predictor/forms.py`, `predictor/admin.py`, `accounts/admin.py`, `accounts/decorators.py`, templates, tests |
+| 11 Dec 2026 | Claude (Anthropic) | Amir Hossain Arafat | Rubric audit and final polish: corrected chart titles, carry-forward and Eid analysis in the EDA notebook, story "What you should do" section, analyst chart and CSV export, prediction markup context and presets, model-card bias section, `--fresh-file` loader option, this credits section, tests | `notebooks/01_eda_story.ipynb`, `outputs/charts/`, `scripts/eda_summary.txt`, `analysis/`, `predictor/`, templates, `README.md` |
+
+Other AI conversations from earlier phases are recorded in Annex A rather than repeated here.

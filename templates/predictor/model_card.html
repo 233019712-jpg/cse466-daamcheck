@@ -12,5 +12,18 @@
 <p>The fresh MAE’s 95% date-cluster bootstrap interval (n = {{ fresh.dates|default:"N/A" }} dates, {{ fresh.rows|default:"N/A" }} rows) was {{ lower|floatformat:2|default:"N/A" }}–{{ upper|floatformat:2|default:"N/A" }} BDT/kg. Keeping the train-only fit fixed gave MAE of {{ seasonal.MAE|floatformat:2|default:"N/A" }} in Sep–Dec 2024 and {{ seasonal_fresh.MAE|floatformat:2|default:"N/A" }} BDT/kg in Sep–Dec 2026. Collapsing historical wholesale ranges to point quotes increased test MAE by {{ ablation.MAE|floatformat:2|default:"N/A" }} BDT/kg.</p>
 <p>The deployed checker uses <code>half_width = max(predicted_price × OOF p90 relative error, OOF MAE floor)</code>. The MAE floor only activates at very low prices (733 of 8,891 historical rows, mostly low Green Chilli and Garlic Local prices) and never triggers on the 65 fresh records, so fresh coverage below equals that of the relative band. For comparison, an absolute band using the OOF 90th-percentile absolute error was also evaluated. Fresh empirical coverage was {{ abs_cover|floatformat:1|default:"N/A" }}% for the absolute band and {{ rel_cover|floatformat:1|default:"N/A" }}% for the relative band.</p>
 <img class="model-figure" style="max-width:800px" alt="Historical and fresh mean absolute error by commodity" src="{% static 'charts/fresh_vs_test_comparison.png' %}"></section>
-<h2>Limitations and responsible use</h2><p>The fresh sample covers one market and part of one year. Every fresh wholesale quote has equal minimum and maximum. Markup regimes changed for Cucumber and Chickpea, and tree predictions can flatten beyond the observed wholesale range. These effects can shift both estimates and band coverage.</p>
-<p>Compare grade, location, availability and other vendors’ prices before interpreting a residual. A high quote alone is insufficient grounds for penalizing a small vendor.</p>{% endblock %}
+<section class="story-section"><h2>Limitations</h2><p>The fresh sample covers one market and part of one year. Every fresh wholesale quote has equal minimum and maximum. Markup regimes changed for Cucumber and Chickpea, and tree predictions can flatten beyond the observed wholesale range. These effects can shift both estimates and band coverage.</p>
+<h3 class="h5">Potential biases</h3>
+<ul>
+<li><strong>Single Dhaka market for fresh data.</strong> All 65 fresh records come from Karwan Bazar, a large wholesale hub in Dhaka. Rural bazaars, other divisions and neighbourhood shops may carry different transport and handling costs, so the band may be too narrow or shifted for them.</li>
+<li><strong>No market identifier in the history.</strong> AgriPriceBD reports national bulletin prices without a market column, so the model cannot learn market-specific markups or tell which market a historical price came from.</li>
+<li><strong>Unobserved grade and quality.</strong> Neither dataset records grade, freshness, size or variety, for example imported versus local garlic. A premium product priced above the band may be fair.</li>
+<li><strong>Carried-forward bulletin prices.</strong> Most daily prices repeat the previous report, so the model mostly learns typical price levels and may react slowly to sudden spikes.</li>
+</ul>
+<h3 class="h5">Potential misuse</h3>
+<ul>
+<li><strong>Not a basis for penalties.</strong> A quote labelled “Higher Than Usual” is a prompt to compare, not evidence of overcharging. DaamCheck must not be used to fine, report or publicly shame small vendors.</li>
+<li><strong>Not a forecast.</strong> The model needs that day’s wholesale range; it cannot predict future prices from a date alone.</li>
+<li><strong>Not financial advice.</strong> Estimates are for market information only and should not drive trading, hoarding or bulk-purchase decisions.</li>
+</ul>
+<p>Compare grade, location, availability and other vendors’ prices before interpreting a residual.</p></section>{% endblock %}

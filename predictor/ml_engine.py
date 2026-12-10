@@ -14,6 +14,8 @@ PRODUCTS = ("Chickpea", "Cucumber", "Garlic Local", "Green Chilli", "Sweet Pumpk
 HIGH, LOW, NORMAL, ESTIMATE = ("Higher Than Usual", "Lower Than Usual", "Within Normal Range",
                                "Estimated (No Quote Provided)")
 INPUTS = ["product_name", "date", "wholesale_min", "wholesale_max"]
+DISCLAIMER = ("Disclaimer: this is a statistical estimate for market information only. It is not financial, "
+              "legal or regulatory advice, and a quote outside the band is not proof of overcharging.")
 
 
 @lru_cache(maxsize=1)
@@ -90,8 +92,11 @@ def predict_dataframe(df: pd.DataFrame) -> pd.DataFrame:
         width = max(price * calibration["oof_p90_rel_error"], calibration["oof_mae"])
         low, high = max(0.0, round(price - width, 2)), round(price + width, 2)
         markup = 100 * (price / mid - 1)
+        typical = metadata["train_median_markup_pct"][product]
         explanation = (f"The estimated retail price is {price:.2f} BDT/kg, a {markup:.1f}% markup "
-                       f"on the wholesale midpoint. The expected band is {low:.2f}–{high:.2f} BDT/kg.")
+                       f"on the wholesale midpoint. The expected band is {low:.2f}–{high:.2f} BDT/kg. "
+                       f"Historically, {product} retailed at a median {typical:.1f}% above wholesale "
+                       "(2020–Jun 2024 training data).")
         verdict = ESTIMATE
         if pd.notna(quote):
             if quote > high:
@@ -100,12 +105,14 @@ def predict_dataframe(df: pd.DataFrame) -> pd.DataFrame:
                 verdict, position = LOW, "below"
             else:
                 verdict, position = NORMAL, "within"
+            implied = 100 * (quote / mid - 1)
             explanation += (f" Your quote of {quote:.2f} BDT/kg falls {position} the band "
-                            f"and implies a {100 * (quote / mid - 1):.1f}% markup.")
+                            f"and implies a {implied:.1f}% markup, {implied - typical:+.1f} percentage points "
+                            "versus the historical median.")
         explanation += (" The band half-width is the larger of the out-of-fold 90th-percentile relative error "
                         "and the out-of-fold MAE floor. The relative half-width covered about 84% of 2024–25 "
                         "test prices and 65% of fresh 2026 Karwan Bazar prices amid markup shifts. "
-                        "For market information only.")
+                        f"{DISCLAIMER}")
         results.append((mid, price, low, high, verdict, explanation, metadata["model_version"]))
     columns = ["wholesale_mid", "predicted_retail_price", "expected_band_low", "expected_band_high",
                "verdict", "explanation", "model_version"]

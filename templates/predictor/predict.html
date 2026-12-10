@@ -1,35 +1,58 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% block title %}Check a retail price · DaamCheck{% endblock %}
 {% block content %}
 <h1>Check a retail price</h1>
+<p class="text-secondary">Enter today’s wholesale range for one commodity. DaamCheck estimates the fair same-day retail price and, if you add a shop’s quote, tells you whether it is unusual.</p>
 <div class="row g-4 mt-1">
   <section class="col-lg-5">
+    <div class="card card-body">
     <form method="post" action="{% url 'predictor:predict' %}">{% csrf_token %}
       {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
       {% for field in form %}<div class="mb-3">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}
-      <button class="btn btn-primary">Estimate retail price</button>
+      <button class="btn btn-primary w-100">Estimate retail price</button>
     </form>
-    <fieldset class="mt-4"><legend class="fs-6">Try sample fresh 2026 input</legend>
-      <button class="btn btn-outline-secondary sample" data-product="Chickpea" data-mid="98" data-quote="115">Chickpea</button>
-      <button class="btn btn-outline-secondary sample" data-product="Cucumber" data-mid="50" data-quote="50">Cucumber</button>
+    </div>
+    <fieldset class="mt-4"><legend class="fs-6 mb-1">Try a real Karwan Bazar record (10 Sep 2026)</legend>
+      <p class="small text-secondary mb-2">Fills the form with the DAM report’s wholesale price and published retail midpoint.</p>
+      <div class="d-flex flex-wrap gap-2">
+      {% for preset in presets %}<button type="button" class="btn btn-outline-secondary btn-sm sample" data-product="{{ preset.product }}" data-date="{{ preset.date }}" data-mid="{{ preset.wholesale }}" data-quote="{{ preset.quote }}" title="Wholesale {{ preset.wholesale }} · retail {{ preset.quote }} BDT/kg">{{ preset.product }}</button>{% endfor %}
+      </div>
     </fieldset>
   </section>
   <section class="col-lg-7" aria-label="Prediction result">
     {% if prediction %}<article class="card card-body">
-      <h2>{{ prediction.product_name }} · {{ prediction.target_date }}</h2>
-      <p class="fs-4">{{ prediction.predicted_retail_price|floatformat:2 }} BDT/kg</p>
-      <p>Expected band: {{ prediction.expected_band_low|floatformat:2 }}–{{ prediction.expected_band_high|floatformat:2 }} BDT/kg</p>
-      <p>{% include "predictor/badge.html" %}</p><p>{{ prediction.explanation }}</p>
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+        <h2 class="h4 mb-0">{{ prediction.product_name }} · {{ prediction.target_date|date:"j M Y" }}</h2>
+        {% include "predictor/badge.html" %}
+      </div>
+      <p class="display-6 my-2">{{ prediction.predicted_retail_price|floatformat:2 }} <span class="fs-5 text-secondary">BDT/kg</span></p>
+      <p class="mb-3">Expected band: <strong>{{ prediction.expected_band_low|floatformat:2 }}–{{ prediction.expected_band_high|floatformat:2 }} BDT/kg</strong>{% if prediction.quoted_retail_price is not None %} · Your quote: <strong>{{ prediction.quoted_retail_price|floatformat:2 }} BDT/kg</strong>{% endif %}</p>
+      <div class="table-responsive"><table class="table table-sm mb-3">
+        <caption class="small">Markup over the wholesale midpoint ({{ prediction.wholesale_mid|floatformat:2 }} BDT/kg)</caption>
+        <tbody>
+          <tr><th scope="row">Estimated fair markup</th><td class="text-end">{{ markups.estimate|floatformat:1 }}%</td></tr>
+          {% if markups.quote is not None %}<tr><th scope="row">Your quote’s markup</th><td class="text-end">{{ markups.quote|floatformat:1 }}%</td></tr>{% endif %}
+          {% if markups.typical is not None %}<tr><th scope="row">Historical median for {{ prediction.product_name }}</th><td class="text-end">{{ markups.typical|floatformat:1 }}%</td></tr>{% endif %}
+        </tbody></table></div>
+      <p>{{ prediction.explanation }}</p>
       {% with record=prediction.reference_record %}{% if record %}
-      <h3 class="fs-6">Official DAM record</h3><p>{{ record.market_name }} · Retail midpoint {{ record.retail_mid|floatformat:2 }} BDT/kg</p>
+      <h3 class="fs-6">Official DAM record for this date</h3><p>{{ record.market_name }} · Retail midpoint {{ record.retail_mid|floatformat:2 }} BDT/kg</p>
       {% endif %}{% endwith %}
-      <a href="{% url 'predictor:history' %}">View my history</a>
-    </article>{% endif %}
+      <div class="d-flex gap-3"><a href="{% url 'predictor:history' %}">View my history</a><a href="{% url 'predictor:model_card' %}">How the band is calculated</a></div>
+    </article>{% else %}
+    <div class="card card-body bg-body-tertiary">
+      <h2 class="h5">How to read the result</h2>
+      <ul class="mb-0">
+        <li><strong>Estimate:</strong> the model’s fair same-day retail midpoint for that wholesale range.</li>
+        <li><strong>Expected band:</strong> the range where most observed retail prices fell for similar inputs.</li>
+        <li><strong>Verdict:</strong> whether your quote is above, below or within that band.</li>
+      </ul>
+    </div>{% endif %}
   </section>
 </div>
 <script>
 document.querySelectorAll('.sample').forEach(button => button.addEventListener('click', () => {
-  const {product, mid, quote} = button.dataset;
-  const values = {product_name: product, target_date: '2026-09-10', wholesale_min: mid, wholesale_max: mid, quoted_retail_price: quote};
+  const {product, date, mid, quote} = button.dataset;
+  const values = {product_name: product, target_date: date, wholesale_min: mid, wholesale_max: mid, quoted_retail_price: quote};
   for (const [name, value] of Object.entries(values)) document.getElementById('id_' + name).value = value;
 }));
 </script>

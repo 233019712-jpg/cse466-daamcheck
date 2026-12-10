@@ -2,6 +2,7 @@ from unittest.mock import patch
 import csv
 from io import StringIO
 
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.management import call_command
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -9,7 +10,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from .models import RetailPrediction
-from .ml_engine import get_model_bundle, predict_single
+from .ml_engine import PRODUCTS, get_model_bundle, predict_single
 
 
 class PredictionTests(TestCase):
@@ -222,3 +223,39 @@ class TrainingRangeWarningTests(TestCase):
         warnings = self.range_warnings(130, 130)
         self.assertEqual(len(warnings), 1)
         self.assertIn("full 2020–2025 historical wholesale range (56.5–127.5 BDT/kg)", warnings[0])
+
+
+class ExplanationAndPresetTests(TestCase):
+    def setUp(self):
+        self.user = get_user_model().objects.create_user("context-buyer")
+        self.client.force_login(self.user)
+
+    def test_explanation_has_markup_context_and_disclaimer(self):
+        typical = get_model_bundle()[1]["train_median_markup_pct"]["Chickpea"]
+        result = predict_single("Chickpea", "2026-09-10", 98, 98, 115)
+        implied = 100 * (115 / 98 - 1)
+        self.assertIn(f"median {typical:.1f}% above wholesale", result["explanation"])
+        self.assertIn(f"implies a {implied:.1f}% markup, {implied - typical:+.1f} percentage points", result["explanation"])
+        self.assertIn("not financial, legal or regulatory advice", result["explanation"])
+        self.assertNotIn("Your quote", predict_single("Chickpea", "2026-09-10", 98, 98)["explanation"])
+
+    def test_result_card_shows_markup_comparison(self):
+        response = self.client.post("/predict/", {"product_name": "Garlic Local", "target_date": "2026-09-10",
+                                                  "wholesale_min": 75, "wholesale_max": 75, "quoted_retail_price": 100},
+                                    follow=True)
+        markups = response.context["markups"]
+        self.assertAlmostEqual(markups["quote"], 100 * (100 / 75 - 1))
+        self.assertEqual(markups["typical"], get_model_bundle()[1]["train_median_markup_pct"]["Garlic Local"])
+        self.assertContains(response, "Historical median for Garlic Local")
+
+    def test_five_real_presets_match_fresh_records(self):
+        response = self.client.get("/predict/")
+        presets = response.context["presets"]
+        self.assertEqual([p["product"] for p in presets], list(PRODUCTS))
+        text = (settings.BASE_DIR / "data/fresh/fresh_dam_records.csv").read_text(encoding="utf-8-sig")
+        fresh = {(r["product_name"], r["date"]): r for r in csv.DictReader(StringIO(text))}
+        for preset in presets:
+            row = fresh[(preset["product"], preset["date"])]
+            self.assertEqual(float(row["wholesale_min"]), preset["wholesale"])
+            self.assertEqual(float(row["retail_mid"]), preset["quote"])
+        self.assertContains(response, 'class="btn btn-outline-secondary btn-sm sample"', count=5)
