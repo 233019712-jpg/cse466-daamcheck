@@ -1,7 +1,8 @@
+import csv
 import math
 
 from django.conf import settings
-from django.http import JsonResponse
+from django.http import HttpResponse, JsonResponse
 from django.views.decorators.http import require_GET
 from django.contrib.auth.decorators import login_required
 from django.db.models import Avg, Count, Q, StdDev
@@ -36,14 +37,34 @@ def home(request):
 @login_required
 @analyst_required
 def analyst_insights_view(request):
-    rows = (DailyPriceRecord.objects.annotate(year=ExtractYear("date"))
-            .values("year", "product_name", "is_fresh_data")
-            .annotate(records=Count("pk"), markup_level_std=StdDev("markup_pct"),
-                      negative_count=Count("pk", filter=Q(is_negative_markup=True)))
-            .order_by("-year", "product_name", "is_fresh_data"))
+    rows = list(DailyPriceRecord.objects.annotate(year=ExtractYear("date"))
+                .values("year", "product_name", "is_fresh_data")
+                .annotate(records=Count("pk"), avg_markup_pct=Avg("markup_pct"), markup_level_std=StdDev("markup_pct"),
+                          negative_count=Count("pk", filter=Q(is_negative_markup=True)))
+                .order_by("-year", "product_name", "is_fresh_data"))
     for row in rows:
         row["negative_share_pct"] = 100 * row["negative_count"] / row["records"]
-    return render(request, "analysis/analyst_insights.html", {"rows": rows})
+        for key in ("avg_markup_pct", "markup_level_std"):
+            row[key] = clean_float(row[key])
+    columns = ["year", "product_name", "is_fresh_data", "records", "avg_markup_pct", "markup_level_std",
+               "negative_count", "negative_share_pct"]
+    if request.GET.get("format") == "csv":
+        response = HttpResponse(content_type="text/csv; charset=utf-8", headers={
+            "Content-Disposition": 'attachment; filename="daamcheck_analyst_summary.csv"'})
+        response.write("\ufeff")
+        writer = csv.writer(response)
+        writer.writerow(columns)
+        writer.writerows([row[key] for key in columns] for row in rows)
+        return response
+    chart = {}
+    for row in sorted(rows, key=lambda r: (r["product_name"], r["year"], r["is_fresh_data"])):
+        series = chart.setdefault(row["product_name"], {k: [] for k in ("year", "source", "avg_markup_pct",
+                                                                         "markup_level_std", "negative_share_pct")})
+        series["year"].append(row["year"])
+        series["source"].append("Fresh DAM" if row["is_fresh_data"] else "Historical")
+        for key in ("avg_markup_pct", "markup_level_std", "negative_share_pct"):
+            series[key].append(row[key])
+    return render(request, "analysis/analyst_insights.html", {"rows": rows, "chart": chart})
 
 
 def clean_float(value):

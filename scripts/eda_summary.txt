@@ -6,17 +6,17 @@
 
 4. Cheapest / most expensive months (month numbers) are Chickpea: 8 / 1, Cucumber: 1 / 4, Garlic Local: 3 / 1, Green Chilli: 4 / 8, Sweet Pumpkin: 4 / 10. These are pooled daily retail means across years.
 
-5. Green Chilli has the highest daily-change standard deviation (18.26 BDT/kg). Green Chilli has the largest absolute daily move (185 BDT/kg). Green Chilli MAD / IQR: 0.00 / 0.00 BDT/kg. Green Chilli moved 75 to 260 to 105 BDT/kg on Nov 4–6: an isolated spike of unverified origin.
+5. Green Chilli has the highest daily-change standard deviation (18.26 BDT/kg). Green Chilli has the largest absolute daily move (185 BDT/kg). Green Chilli MAD / IQR: 0.00 / 0.00 BDT/kg. MAD and IQR are zero because 72.9% of Green Chilli daily changes are exactly zero (72.9–81.9% across commodities): bulletins carry the previous price forward on most days, so volatility comes from a few large jumps, which the standard deviation captures. Green Chilli moved 75 to 260 to 105 BDT/kg on Nov 4–6: an isolated spike of unverified origin.
 
 6. July–August changes versus May–June were Chickpea +8.6%, Cucumber +24.7%, Garlic Local +10.3%, Green Chilli +44.1%, Sweet Pumpkin -3.7%. The period comparison cannot isolate the disruption from seasonality. Against prior summers: Chickpea +56.0%, Cucumber +47.2%, Garlic Local +85.8%, Green Chilli +38.4%, Sweet Pumpkin +3.7%.
 
-7. Mean retail price (BDT/kg) and markup (%): Baseline 76.21 / 18.21, Pre-Ramadan 61.73 / 21.67, Ramadan 59.76 / 18.96. Both 14-day buffers are excluded from baseline; season-matched controls weight clean months to Ramadan exposure.
+7. Mean retail price (BDT/kg) and markup (%): Baseline 76.21 / 18.21, Pre-Ramadan 61.73 / 21.67, Ramadan 59.76 / 18.96. Both 14-day buffers are excluded from baseline; season-matched controls weight clean months to Ramadan exposure. Eid ul-Fitr week markup was 20.17% versus 25.88% in season-matched days; the week before Eid ul-Adha averaged 17.31% versus 17.30% (2021–2024 only; Eid ul-Adha 2025 falls after the data end). These windows are descriptive and short.
 
 8. Same-day correlations range from 0.776 to 0.909. Lag zero has the strongest positive correlation for all five commodities.
 
 9. The above-median group has wider average spreads for 5 of five products. Above-median spreads range from 9.49 to 35.75 BDT/kg. Mann–Whitney p-values: Chickpea 9.2e-26, Cucumber 7.1e-124, Garlic Local 8.4e-161, Green Chilli 4.8e-40, Sweet Pumpkin 2.2e-67.
 
-10. Green Chilli has the widest weekday mean range (1.01 BDT/kg). Sweet Pumpkin has the smallest (0.17 BDT/kg); these descriptive gaps do not establish weekday effects. Kruskal–Wallis p-values: Chickpea 1, Cucumber 1, Garlic Local 1, Green Chilli 1, Sweet Pumpkin 1.
+10. Green Chilli has the widest weekday mean range (1.01 BDT/kg). Sweet Pumpkin has the smallest (0.17 BDT/kg); these descriptive gaps do not establish weekday effects. Kruskal–Wallis p-values: Chickpea 1, Cucumber 1, Garlic Local 1, Green Chilli 1, Sweet Pumpkin 1. p-values of 1 mean no detectable weekday effect: daily prices are mostly carried forward, so every weekday samples the same weekly price levels and the weekday distributions are nearly identical.
 
 11. Garlic Local and Green Chilli have a level correlation of 0.404. Their daily-change correlation is 0.061, measuring co-movement after removing the preceding day’s level.
 
