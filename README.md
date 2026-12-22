@@ -94,6 +94,12 @@ python manage.py collectstatic --noinput
 
 The integration suite uses a temporary test database, the real saved estimator and the bundled CSVs. Static collection writes to the ignored `staticfiles/` directory.
 
+For a focused check of seasonal data selection and CSV downloads, run these two test classes. They verify that fresh market prices require explicit selection in seasonal averages and that an upload with zero valid rows clears the download while preserving earlier predictions in history.
+
+```sh
+python manage.py test analysis.tests.StoryTests predictor.tests.BatchPredictionTests
+```
+
 ## Repository layout
 
 ```text

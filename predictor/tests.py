@@ -123,6 +123,15 @@ class BatchPredictionTests(TestCase):
         self.assertEqual(metrics["band_coverage_pct"], 100 * (quoted.expected_band_low <= 120 <= quoted.expected_band_high))
         self.assertEqual([r["product_name"] for r in self.download()], ["Cucumber", "Green Chilli"])
 
+    def test_all_invalid_rows_clear_previous_download_but_keep_history(self):
+        self.upload([self.header, *self.valid])
+        previous = self.client.session["last_batch_uuid"]
+        response = self.upload([self.header, "Cucumber,2026-09-10,65,50,70"])
+        self.assertEqual(response.context["result"]["summary_stats"], {"total": 1, "saved": 0, "skipped": 1})
+        self.assertNotIn("last_batch_uuid", self.client.session)
+        self.assertEqual(self.download(), [])
+        self.assertEqual(RetailPrediction.objects.filter(user=self.user, batch_id=previous).count(), 2)
+
     def test_mixed_upload(self):
         response = self.upload([self.header, *self.valid, "Chickpea,2026-09-10,150,100,", "Mango,2026-09-10,50,60,"])
         self.assertContains(response, "Row 4")

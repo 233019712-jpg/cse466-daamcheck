@@ -47,6 +47,17 @@ class StoryTests(TestCase):
         self.assertEqual(data, [dict(product_name="Green Chilli", avg_markup_bdt=5, avg_markup_pct=25, avg_retail_mid=25)])
         self.assertEqual(self.client.get(url, {"season":"ramadan", "year":"2026"}).json()["results"], [])
 
+    def test_fresh_winter_requires_explicit_scope(self):
+        url = reverse("analysis:seasonal_markup_api")
+        filters = {"year": "2026", "season": "winter", "product": "Green Chilli"}
+        self.assertEqual(self.client.get(url, filters).json()["results"], [])
+        fresh = self.client.get(url, {**filters, "scope": "fresh"})
+        self.assertEqual(fresh.json()["results"], [
+            {"product_name": "Green Chilli", "avg_markup_pct": 25, "avg_markup_bdt": 5, "avg_retail_mid": 25}
+        ])
+        summer = self.client.get(url, {**filters, "scope": "fresh", "season": "monsoon"})
+        self.assertEqual(summer.json()["results"], [])
+
     def test_empty_chart_queries(self):
         DailyPriceRecord.objects.all().delete()
         self.assertEqual(self.client.get(reverse("analysis:seasonal_markup_api")).json(), {"results": []})
